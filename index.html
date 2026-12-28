@@ -1174,6 +1174,191 @@
         .rest-stop .bonfire-pill { grid-column: 1 / -1; justify-self: stretch; }
         .rest-stop .bonfire-message { grid-column: 1 / -1; }
       }
+
+      .journey {
+        margin-top: clamp(1rem, 3vw, 2rem);
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .chapter-track {
+        border-radius: clamp(1rem, 2.2vw, 1.6rem);
+      }
+
+      .journey-step {
+        min-width: 0;
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        padding: 0.2rem;
+      }
+
+      .cover-step {
+        display: flex;
+        min-height: max(30rem, calc(100svh - 11rem));
+        align-items: stretch;
+      }
+
+      .cover-step .hero {
+        display: flex;
+        width: 100%;
+        min-height: inherit;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(1rem, 3vw, 2rem);
+        border: 1px solid #51452f;
+        border-radius: clamp(1rem, 2.2vw, 1.6rem);
+        background:
+          radial-gradient(ellipse at 8% 5%, rgb(50 82 62 / 24%), transparent 24rem),
+          radial-gradient(ellipse at 96% 6%, rgb(118 74 43 / 20%), transparent 27rem),
+          linear-gradient(145deg, #191811, #12110d 65%, #1b1710);
+      }
+
+      .cover-step .art {
+        max-width: 62rem;
+      }
+
+      .cover-step .art img {
+        height: clamp(10rem, 34svh, 25rem);
+      }
+
+      .cover-step .hero-kicker {
+        margin-top: 1rem;
+      }
+
+      .cover-step .specialty {
+        margin-top: 0.8rem;
+      }
+
+      .cover-step .lead {
+        max-width: 42rem;
+      }
+
+      .swipe-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: auto;
+        padding-top: 1rem;
+        color: #e4cc9d;
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .swipe-cue svg {
+        width: 2rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+        animation: cue-nudge 1.6s ease-in-out infinite;
+      }
+
+      @keyframes cue-nudge {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(0.35rem); }
+      }
+
+      .title-step {
+        display: flex;
+        min-height: 100svh;
+        align-items: stretch;
+      }
+
+      .chapter-title-screen {
+        position: relative;
+        display: flex;
+        width: 100%;
+        min-height: 100svh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border: 1px solid #51452f;
+        border-radius: clamp(1rem, 2.2vw, 1.6rem);
+        background:
+          radial-gradient(ellipse at 50% 45%, rgb(125 91 45 / 18%), transparent 29rem),
+          radial-gradient(ellipse at 8% 5%, rgb(50 82 62 / 13%), transparent 24rem),
+          linear-gradient(145deg, #191811, #12110d 65%, #1b1710);
+        text-align: center;
+      }
+
+      .chapter-title-symbol {
+        position: absolute;
+        top: 8%;
+        right: 10%;
+        color: #e5c374;
+        font-size: clamp(5rem, 18vw, 12rem);
+        line-height: 1;
+        opacity: 0.1;
+        pointer-events: none;
+      }
+
+      .chapter-title-kicker {
+        margin: 0 0 1rem;
+        color: #d9a762;
+        font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .chapter-title-heading {
+        position: relative;
+        margin: 0;
+        color: #f1dfb4;
+        font-size: clamp(3rem, 10vw, 7rem);
+        font-weight: 760;
+        letter-spacing: -0.055em;
+        line-height: 0.98;
+      }
+
+      .chapter-title-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin: 2rem 0 0;
+        color: #baad91;
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .cue-arrow {
+        color: #e4cc9d;
+        font-size: 1.5rem;
+        line-height: 1;
+      }
+
+      @keyframes chapter-dive-in {
+        from { opacity: 0; transform: translateY(1.5rem); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .detail-step.is-diving-in .section {
+        animation: chapter-dive-in 480ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .swipe-cue svg,
+        .detail-step.is-diving-in .section {
+          animation: none !important;
+        }
+      }
+
+      @media (max-width: 38rem) {
+        .cover-step .hero { padding: 1rem; }
+        .chapter-title-screen { min-height: calc(100svh - 1rem); }
+      }
     </style>
   </head>
   <body id="top">
@@ -1198,68 +1383,37 @@
       </header>
 
       <main>
-        <section class="hero" aria-labelledby="hero-title">
-          <div class="art">
-            <img
-              src="assets/bonfire.jpeg"
-              alt="A bonfire on a dark path toward a distant castle."
-            />
-          </div>
-          <div class="hero-kicker">✦ THE JOURNEY BEGINS ✦</div>
-          <h1 id="hero-title">HUSSAM ZIAD</h1>
-          <div class="subtitle">THE SEEKER OF NEW FRONTIERS</div>
-          <p class="specialty">
-            Financial Services · SAP Transformation · Agentic AI
-          </p>
-          <p class="lead">
-            A record of challenges faced, systems built, and paths yet to be
-            discovered.
-          </p>
-        </section>
+        <section class="journey" aria-label="Swipe through the archive">
+          <p class="sr-only" id="journey-instructions">Swipe left to move forward and right to go back. Chapter details scroll vertically.</p>
+          <p class="sr-only" id="journey-status" aria-live="polite">Cover · Swipe left to begin.</p>
 
-        <section class="journey" aria-labelledby="journey-title">
-          <div class="journey-intro">
-            <div>
-              <p class="journey-kicker">A map of the making</p>
-              <h2 id="journey-title">Follow the trail</h2>
-              <p>Six chapters, one winding road. Pick a landmark or travel one stop at a time.</p>
-            </div>
-            <div class="journey-mark" aria-hidden="true">
-              <span class="spark spark-one">✦</span>
-              <span class="spark spark-two">✧</span>
-              <span class="journey-mark-circle">✺</span>
-            </div>
-          </div>
-          <p class="sr-only" id="journey-instructions">Choose a landmark, use the previous and next buttons, press the left or right arrow keys, or swipe between chapters.</p>
+          <div class="chapter-track" id="chapter-track" role="region" aria-label="The Archive of Ziad" aria-describedby="journey-instructions">
+            <article class="journey-step cover-step" aria-labelledby="hero-title">
+              <section class="hero">
+                <div class="art">
+                  <img
+                    src="assets/bonfire.jpeg"
+                    alt="A bonfire on a dark path toward a distant castle."
+                  />
+                </div>
+                <div class="hero-kicker">✦ THE JOURNEY BEGINS ✦</div>
+                <h1 id="hero-title">HUSSAM ZIAD</h1>
+                <div class="subtitle">THE SEEKER OF NEW FRONTIERS</div>
+                <p class="specialty">
+                  Financial Services · SAP Transformation · Agentic AI
+                </p>
+                <p class="lead">
+                  A record of challenges faced, systems built, and paths yet to be
+                  discovered.
+                </p>
+                <div class="swipe-cue" aria-hidden="true">
+                  <span>Swipe to begin</span>
+                  <svg viewBox="0 0 32 20" focusable="false"><path d="M2 10h26m-8-7 8 7-8 7" /></svg>
+                </div>
+              </section>
+            </article>
 
-          <nav class="route-map" aria-label="Journey chapters" aria-describedby="journey-instructions">
-            <div class="route-line" aria-hidden="true">
-              <svg viewBox="0 0 1000 160" preserveAspectRatio="none" focusable="false">
-                <path d="M83 116 C150 116 170 38 250 38 S350 132 417 132 S510 38 583 38 S685 124 750 124 S850 64 917 64" />
-              </svg>
-            </div>
-            <ol>
-              <li><button class="route-stop" type="button" data-stop="0" aria-controls="chapter-origins" aria-current="step"><span class="route-icon book-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14c-7-5-13-4-19-2v27c7-2 13-1 19 3 6-4 12-5 19-3V12c-6-2-12-3-19 2Z"/><path d="M24 14v28M11 18c4-1 7 0 10 2m16-2c-4-1-7 0-10 2"/></svg></span><span class="route-name">Origins</span></button></li>
-              <li><button class="route-stop" type="button" data-stop="1" aria-controls="chapter-journey"><span class="route-icon footprints-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 8c4 0 6 5 6 10 0 4-2 6-5 6s-5-3-5-7 1-9 4-9Zm-4 19c-3 2-4 6-4 10 0 3 1 5 3 5 3 0 5-3 5-7m24-23c-4 0-6 5-6 10 0 4 2 6 5 6s5-3 5-7-1-9-4-9Zm4 19c3 2 4 6 4 10 0 3-1 5-3 5-3 0-5-3-5-7"/></svg></span><span class="route-name">Journey</span></button></li>
-              <li><button class="route-stop" type="button" data-stop="2" aria-controls="chapter-trials"><span class="route-icon trials-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m8 8 14 14m-8-14L8 14l14 14m18 12L26 26m8 14 6-6-14-14M29 10l10-5 5 5-5 10M19 29 9 40l-5-5 6-10"/></svg></span><span class="route-name">Trials</span></button></li>
-              <li><button class="route-stop" type="button" data-stop="3" aria-controls="chapter-arsenal"><span class="route-icon shield-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 17 7v12c0 10-7 16-17 20C14 40 7 34 7 24V12l17-7Z"/><path d="m16 24 5 5 11-12"/></svg></span><span class="route-name">Arsenal</span></button></li>
-              <li><button class="route-stop" type="button" data-stop="4" aria-controls="chapter-relics"><span class="route-icon relic-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6h20l10 12-20 25L4 18 14 6Z"/><path d="M4 18h40M17 6l7 37 7-37M14 6 4 18m30-12 10 12"/></svg></span><span class="route-name">Relics</span></button></li>
-              <li><button class="route-stop" type="button" data-stop="5" aria-controls="chapter-next"><span class="route-icon gate-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 42V17a16 16 0 0 1 32 0v25M4 42h40M15 42V19a9 9 0 0 1 18 0v23M21 24v.1m7-.1v.1"/><path d="M24 3v7M4 10l5 4m35-4-5 4"/></svg></span><span class="route-name">Next Chapter</span></button></li>
-            </ol>
-          </nav>
-
-          <div class="route-controls">
-            <button class="route-arrow" id="route-previous" type="button" aria-label="Previous chapter" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
-            </button>
-            <p class="route-status" id="route-status" aria-live="polite">Chapter 1 of 6 <span>·</span> The Origins</p>
-            <button class="route-arrow" id="route-next" type="button" aria-label="Next chapter">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-            </button>
-          </div>
-
-          <div class="chapter-track" id="chapter-track" role="group" aria-label="Portfolio chapters" aria-describedby="journey-instructions" tabindex="0">
-            <article class="chapter" id="chapter-origins" aria-labelledby="title-origins">
+            <article class="chapter journey-step detail-step" id="chapter-origins" aria-labelledby="title-origins">
               <section class="section">
                 <div class="chapter-banner origins-banner" aria-hidden="true"><span class="banner-symbol">✦</span><span>01 · The beginning</span><span class="banner-symbol">✦</span></div>
                 <h2 id="title-origins">The Origins</h2>
@@ -1281,7 +1435,7 @@
               </section>
             </article>
 
-            <article class="chapter" id="chapter-journey" aria-labelledby="title-journey">
+            <article class="chapter journey-step detail-step" id="chapter-journey" aria-labelledby="title-journey">
               <section class="section">
                 <div class="chapter-banner journey-banner" aria-hidden="true"><span class="banner-symbol">↗</span><span>02 · Roads traveled</span><span class="banner-symbol">↗</span></div>
                 <h2 id="title-journey">The Journey</h2>
@@ -1299,7 +1453,7 @@
               </section>
             </article>
 
-            <article class="chapter" id="chapter-trials" aria-labelledby="title-trials">
+            <article class="chapter journey-step detail-step" id="chapter-trials" aria-labelledby="title-trials">
               <section class="section">
                 <div class="chapter-banner trials-banner" aria-hidden="true"><span class="banner-symbol">✹</span><span>03 · Proof in the doing</span><span class="banner-symbol">✹</span></div>
                 <h2 id="title-trials">The Trials</h2>
@@ -1322,7 +1476,7 @@
               </section>
             </article>
 
-            <article class="chapter" id="chapter-arsenal" aria-labelledby="title-arsenal">
+            <article class="chapter journey-step detail-step" id="chapter-arsenal" aria-labelledby="title-arsenal">
               <section class="section">
                 <div class="chapter-banner arsenal-banner" aria-hidden="true"><span class="banner-symbol">⬡</span><span>04 · Tools of the trade</span><span class="banner-symbol">⬡</span></div>
                 <h2 id="title-arsenal">The Arsenal</h2>
@@ -1336,7 +1490,7 @@
               </section>
             </article>
 
-            <article class="chapter" id="chapter-relics" aria-labelledby="title-relics">
+            <article class="chapter journey-step detail-step" id="chapter-relics" aria-labelledby="title-relics">
               <section class="section">
                 <div class="chapter-banner relics-banner" aria-hidden="true"><span class="banner-symbol">◇</span><span>05 · Marks earned</span><span class="banner-symbol">◇</span></div>
                 <h2 id="title-relics">The Relics</h2>
@@ -1352,7 +1506,7 @@
               </section>
             </article>
 
-            <article class="chapter" id="chapter-next" aria-labelledby="title-next">
+            <article class="chapter journey-step detail-step" id="chapter-next" aria-labelledby="title-next">
               <section class="section">
                 <div class="chapter-banner next-banner" aria-hidden="true"><span class="banner-symbol">✧</span><span>06 · The road ahead</span><span class="banner-symbol">✧</span></div>
                 <h2 id="title-next">The Next Chapter</h2>
@@ -1389,113 +1543,109 @@
       });
 
       const chapterTrack = document.getElementById("chapter-track");
-      const chapters = [...chapterTrack.querySelectorAll(".chapter")];
-      const routeStops = [...document.querySelectorAll(".route-stop")];
-      const routeStatus = document.getElementById("route-status");
-      const previousChapter = document.getElementById("route-previous");
-      const nextChapter = document.getElementById("route-next");
+      const journeyStatus = document.getElementById("journey-status");
+      const coverStep = chapterTrack.querySelector(".cover-step");
+      const chapters = [...chapterTrack.querySelectorAll(".detail-step")];
       const chapterNames = chapters.map((chapter) =>
         chapter.querySelector("h2").textContent.trim(),
       );
+      const chapterSymbols = chapters.map(
+        (chapter) => chapter.querySelector(".banner-symbol")?.textContent.trim() || "✦",
+      );
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let activeChapter = 0;
-      let programmaticDestination = null;
-      let navigationTimer;
+      chapters.forEach((chapter, index) => {
+        const titleStep = document.createElement("article");
+        titleStep.className = "journey-step title-step";
+        titleStep.setAttribute("aria-labelledby", `chapter-stage-title-${index + 1}`);
+        titleStep.setAttribute("aria-label", `${chapterNames[index]} title screen`);
+
+        const titleScreen = document.createElement("section");
+        titleScreen.className = "chapter-title-screen";
+
+        const symbol = document.createElement("span");
+        symbol.className = "chapter-title-symbol";
+        symbol.setAttribute("aria-hidden", "true");
+        symbol.textContent = chapterSymbols[index];
+
+        const kicker = document.createElement("p");
+        kicker.className = "chapter-title-kicker";
+        kicker.textContent = `Chapter ${String(index + 1).padStart(2, "0")}`;
+
+        const heading = document.createElement("h2");
+        heading.className = "chapter-title-heading";
+        heading.id = `chapter-stage-title-${index + 1}`;
+        heading.textContent = chapterNames[index];
+
+        const cue = document.createElement("p");
+        cue.className = "chapter-title-cue";
+        cue.setAttribute("aria-hidden", "true");
+        cue.innerHTML = '<span>Swipe to enter</span><span class="cue-arrow">→</span>';
+
+        titleScreen.append(symbol, kicker, heading, cue);
+        titleStep.append(titleScreen);
+        chapterTrack.insertBefore(titleStep, chapter);
+      });
+
+      const steps = [...chapterTrack.querySelectorAll(".journey-step")];
+      let activeStep = 0;
 
       function updateJourney(index) {
-        activeChapter = Math.max(0, Math.min(index, chapters.length - 1));
-        routeStops.forEach((stop, stopIndex) => {
-          if (stopIndex === activeChapter) {
-            stop.setAttribute("aria-current", "step");
+        const destination = Math.max(0, Math.min(index, steps.length - 1));
+        const previous = activeStep;
+        const nextStep = steps[destination];
+        activeStep = destination;
+        steps.forEach((step, stepIndex) => {
+          if (stepIndex === destination) {
+            step.setAttribute("aria-current", "step");
           } else {
-            stop.removeAttribute("aria-current");
+            step.removeAttribute("aria-current");
           }
-          stop.classList.toggle("is-past", stopIndex < activeChapter);
         });
-        routeStatus.textContent = `Chapter ${activeChapter + 1} of ${chapters.length} · ${chapterNames[activeChapter]}`;
-        previousChapter.disabled = activeChapter === 0;
-        nextChapter.disabled = activeChapter === chapters.length - 1;
-        chapterTrack.style.height = `${chapters[activeChapter].scrollHeight}px`;
-      }
 
-      function moveToChapter(index) {
-        const destination = Math.max(0, Math.min(index, chapters.length - 1));
-        programmaticDestination = destination;
-        window.clearTimeout(navigationTimer);
-        const trackBounds = chapterTrack.getBoundingClientRect();
-        const chapterBounds = chapters[destination].getBoundingClientRect();
-        const left = chapterTrack.scrollLeft + chapterBounds.left - trackBounds.left;
-        chapterTrack.scrollTo({
-          left,
-          behavior: reduceMotion.matches ? "auto" : "smooth",
-        });
-        updateJourney(destination);
-        navigationTimer = window.setTimeout(() => {
-          programmaticDestination = null;
-        }, reduceMotion.matches ? 0 : 800);
-      }
+        chapterTrack.style.height = `${nextStep.scrollHeight}px`;
+        journeyStatus.textContent = nextStep === coverStep
+          ? "Cover · Swipe left to begin."
+          : nextStep.classList.contains("title-step")
+            ? `${chapterNames[Math.floor((destination - 1) / 2)]} · Title. Swipe left to enter.`
+            : `${chapterNames[Math.floor((destination - 1) / 2)]} · Details.`;
 
-      routeStops.forEach((stop, index) => {
-        stop.addEventListener("click", () => moveToChapter(index));
-      });
-      previousChapter.addEventListener("click", () => moveToChapter(activeChapter - 1));
-      nextChapter.addEventListener("click", () => moveToChapter(activeChapter + 1));
+        if (previous === destination) return;
 
-      document.querySelector(".route-map").addEventListener("keydown", (event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        const destination = activeChapter + (event.key === "ArrowRight" ? 1 : -1);
-        const boundedDestination = Math.max(0, Math.min(destination, chapters.length - 1));
-        routeStops[boundedDestination].focus();
-        moveToChapter(boundedDestination);
-      });
-
-      chapterTrack.addEventListener("keydown", (event) => {
-        if (event.target !== chapterTrack) return;
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          moveToChapter(activeChapter - 1);
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          moveToChapter(activeChapter + 1);
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          moveToChapter(0);
-        } else if (event.key === "End") {
-          event.preventDefault();
-          moveToChapter(chapters.length - 1);
+        steps.forEach((step) => step.classList.remove("is-diving-in"));
+        if (
+          previous >= 0 &&
+          steps[previous]?.classList.contains("title-step") &&
+          nextStep.classList.contains("detail-step") &&
+          !reduceMotion.matches
+        ) {
+          nextStep.classList.add("is-diving-in");
         }
-      });
+
+        const trackTop = window.scrollY + chapterTrack.getBoundingClientRect().top;
+        window.scrollTo(0, destination === 0 ? 0 : trackTop);
+      }
 
       let scrollFrame = 0;
       chapterTrack.addEventListener("scroll", () => {
         if (scrollFrame) cancelAnimationFrame(scrollFrame);
         scrollFrame = requestAnimationFrame(() => {
-          if (programmaticDestination !== null) {
-            updateJourney(programmaticDestination);
-            scrollFrame = 0;
-            return;
-          }
           const trackLeft = chapterTrack.getBoundingClientRect().left;
-          const nearestIndex = chapters.reduce((nearest, chapter, index) => {
+          const nearestIndex = steps.reduce((nearest, step, index) => {
             const nearestDistance = Math.abs(
-              chapters[nearest].getBoundingClientRect().left - trackLeft,
+              steps[nearest].getBoundingClientRect().left - trackLeft,
             );
-            const distance = Math.abs(chapter.getBoundingClientRect().left - trackLeft);
+            const distance = Math.abs(step.getBoundingClientRect().left - trackLeft);
             return distance < nearestDistance ? index : nearest;
           }, 0);
-          if (nearestIndex !== activeChapter) updateJourney(nearestIndex);
+          if (nearestIndex !== activeStep) updateJourney(nearestIndex);
           scrollFrame = 0;
         });
       });
-      chapterTrack.addEventListener("scrollend", () => {
-        programmaticDestination = null;
-      });
 
       document.querySelectorAll(".chapter-details").forEach((details) => {
-        details.addEventListener("toggle", () => updateJourney(activeChapter));
+        details.addEventListener("toggle", () => updateJourney(activeStep));
       });
-      window.addEventListener("resize", () => updateJourney(activeChapter));
+      window.addEventListener("resize", () => updateJourney(activeStep));
       updateJourney(0);
 
       const originChips = document.querySelectorAll(".origin-chip");
@@ -1513,7 +1663,7 @@
 
           if (wasExpanded) {
             originDetail.hidden = true;
-            updateJourney(activeChapter);
+            updateJourney(activeStep);
             return;
           }
 
@@ -1521,7 +1671,7 @@
           originDetailTitle.textContent = chip.dataset.title;
           originDetailCopy.textContent = chip.dataset.detail;
           originDetail.hidden = false;
-          updateJourney(activeChapter);
+          updateJourney(activeStep);
         });
       });
 
@@ -1543,7 +1693,7 @@
             document
               .getElementById(button.getAttribute("aria-controls"))
               .classList.toggle("open", !expanded);
-            updateJourney(activeChapter);
+            updateJourney(activeStep);
           });
         });
       });
@@ -1566,7 +1716,7 @@
           introMessage.select();
           copyStatus.textContent =
             "Copy is unavailable. The message is selected below for you to copy.";
-          updateJourney(activeChapter);
+          updateJourney(activeStep);
         }
       });
     </script>
