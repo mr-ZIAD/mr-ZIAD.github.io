@@ -222,11 +222,6 @@
         font-size: clamp(1rem, 2.1vw, 1.35rem);
       }
 
-      .choose {
-        margin-top: clamp(2.5rem, 7vw, 5rem);
-      }
-
-      .choose h2,
       .section h2 {
         margin-bottom: 1.25rem;
         color: var(--gold-bright);
@@ -234,55 +229,6 @@
         line-height: 1.15;
       }
 
-      .paths {
-        display: grid;
-        gap: 0.85rem;
-      }
-
-      .path {
-        display: grid;
-        grid-template-columns: 2.4rem minmax(0, 1fr) 1.25rem;
-        align-items: center;
-        gap: 1rem;
-        width: 100%;
-        min-height: 6.1rem;
-        padding: 1rem 1.15rem;
-        border: 1px solid var(--line);
-        border-radius: 1.2rem;
-        background: var(--panel);
-        text-align: left;
-        cursor: pointer;
-        transition:
-          border-color 150ms ease,
-          background-color 150ms ease,
-          transform 150ms ease;
-      }
-
-      .path:hover {
-        transform: translateY(-1px);
-        border-color: #846a3e;
-        background: var(--panel-raised);
-      }
-
-      .icon {
-        display: grid;
-        width: 2.2rem;
-        height: 2.2rem;
-        place-items: center;
-        color: var(--gold);
-      }
-
-      .icon svg {
-        width: 100%;
-        height: 100%;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 1.7;
-      }
-
-      .path strong,
       .quest strong {
         display: block;
         color: var(--gold-bright);
@@ -290,28 +236,11 @@
         line-height: 1.25;
       }
 
-      .path small,
       .quest span {
         display: block;
         margin-top: 0.2rem;
         color: var(--muted);
         font-size: clamp(0.9rem, 2vw, 1.2rem);
-      }
-
-      .chevron {
-        width: 1.2rem;
-        color: var(--gold);
-      }
-
-      .chevron svg {
-        display: block;
-        width: 100%;
-        height: auto;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 2;
       }
 
       .bonfire-pill {
@@ -382,71 +311,8 @@
         text-transform: uppercase;
       }
 
-      .path-dialog {
-        position: fixed;
-        inset: 1rem;
-        width: min(calc(100% - 2rem), 76rem);
-        max-width: none;
-        max-height: calc(100svh - 2rem);
-        margin: auto;
-        padding: 0;
-        overflow: auto;
-        border: 1px solid #665439;
-        border-radius: clamp(1rem, 3vw, 2rem);
-        background: var(--page);
-        color: var(--gold-bright);
-        box-shadow: 0 1rem 5rem rgb(0 0 0 / 45%);
-      }
-
-      .path-dialog::backdrop {
-        background: rgb(0 0 0 / 78%);
-        backdrop-filter: blur(3px);
-      }
-
-      .dialog-close {
-        position: sticky;
-        z-index: 2;
-        top: 0.75rem;
-        float: right;
-        display: grid;
-        width: 2.75rem;
-        height: 2.75rem;
-        margin: 0.75rem 0.75rem -3.5rem 0;
-        place-items: center;
-        border: 1px solid #64553a;
-        border-radius: 50%;
-        background: #211f19;
-        color: var(--gold-bright);
-        font-size: 1.8rem;
-        line-height: 1;
-        cursor: pointer;
-      }
-
       .section {
         padding: clamp(1.25rem, 4vw, 2.5rem);
-      }
-
-      .back-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.7rem;
-        margin: 0 0 1.5rem;
-        padding: 0.35rem 0;
-        border: 0;
-        background: transparent;
-        color: #c4c0bb;
-        font-weight: 650;
-        cursor: pointer;
-      }
-
-      .back-link svg {
-        width: 1.3rem;
-        height: 1.3rem;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 2;
       }
 
       .section > p,
@@ -491,6 +357,53 @@
         font-size: clamp(1.15rem, 2.6vw, 1.65rem) !important;
       }
 
+      .origin-topics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin: 1rem 0 0;
+      }
+
+      .origin-chip {
+        padding: 0.55rem 0.9rem;
+        border: 1px solid #705b36;
+        border-radius: 999px;
+        background: #282319;
+        color: var(--gold-bright);
+        font-size: clamp(0.9rem, 2vw, 1.08rem);
+        font-weight: 650;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .origin-chip:hover,
+      .origin-chip[aria-expanded="true"] {
+        border-color: #c9a45f;
+        background: #3a301e;
+      }
+
+      .origin-popout {
+        margin-top: 1rem;
+        padding: 1rem 1.15rem;
+        border: 1px solid #604f30;
+        border-radius: 1rem;
+        background: #211d15;
+      }
+
+      .origin-popout[hidden] {
+        display: none;
+      }
+
+      .origin-popout h3 {
+        margin: 0 0 0.35rem;
+        color: var(--gold-bright);
+      }
+
+      .origin-popout p {
+        margin: 0;
+        color: var(--muted);
+      }
+
       .label {
         margin-top: 1.5rem;
         color: var(--gold);
@@ -528,6 +441,12 @@
 
       .timeline p {
         margin: 0.2rem 0 0;
+      }
+
+      .timeline a {
+        color: var(--gold-bright);
+        text-decoration-color: var(--gold);
+        text-underline-offset: 0.15em;
       }
 
       .quest-list,
@@ -733,13 +652,6 @@
           height: 1.8rem;
         }
 
-        .path-dialog {
-          inset: 0.35rem;
-          width: calc(100% - 0.7rem);
-          max-height: calc(100svh - 0.7rem);
-          border-radius: 1.1rem;
-        }
-
         .section {
           padding: 1.1rem;
         }
@@ -752,6 +664,515 @@
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
         }
+      }
+
+      .journey {
+        margin-top: clamp(2rem, 6vw, 4.5rem);
+        padding: clamp(1rem, 3vw, 2rem);
+        overflow: hidden;
+        border: 1px solid #51452f;
+        border-radius: clamp(1.2rem, 3vw, 2rem);
+        background:
+          radial-gradient(ellipse at 8% 5%, rgb(50 82 62 / 24%), transparent 24rem),
+          radial-gradient(ellipse at 96% 6%, rgb(118 74 43 / 20%), transparent 27rem),
+          linear-gradient(145deg, #191811, #12110d 65%, #1b1710);
+      }
+
+      .journey-intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: clamp(0.25rem, 1vw, 0.8rem) clamp(0.25rem, 1vw, 0.8rem) 0;
+      }
+
+      .journey-intro h2 {
+        margin: 0 0 0.4rem;
+        color: #f1dfb4;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+      }
+
+      .journey-intro p:last-child {
+        max-width: 42rem;
+        margin-bottom: 0;
+        color: #baad91;
+        font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      }
+
+      .journey-kicker,
+      .rest-kicker {
+        margin: 0 0 0.4rem;
+        color: #d9a762;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .journey-mark {
+        position: relative;
+        display: grid;
+        width: clamp(5rem, 12vw, 8rem);
+        aspect-ratio: 1;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgb(224 186 111 / 45%);
+        border-radius: 50%;
+        background: radial-gradient(circle, #473720 0 19%, #252217 20% 50%, #191811 51%);
+        color: #e7c97e;
+        box-shadow: 0 0 3rem rgb(219 171 83 / 12%);
+      }
+
+      .journey-mark-circle {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        line-height: 1;
+      }
+
+      .spark {
+        position: absolute;
+        color: #87ba88;
+        font-size: 1.2rem;
+      }
+
+      .spark-one { top: 9%; left: 10%; }
+      .spark-two { right: 8%; bottom: 14%; color: #db9d5a; }
+
+      .route-map {
+        position: relative;
+        margin: 1rem -0.5rem 0;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #725b36 transparent;
+      }
+
+      .route-map ol {
+        position: relative;
+        display: grid;
+        min-width: 42rem;
+        height: 11rem;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .route-map li {
+        position: relative;
+        min-width: 0;
+      }
+
+      .route-line {
+        position: absolute;
+        z-index: 0;
+        inset: 0 0 auto;
+        width: max(100%, 42rem);
+        height: 9rem;
+        pointer-events: none;
+      }
+
+      .route-line svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .route-line path {
+        fill: none;
+        stroke: #76603b;
+        stroke-dasharray: 5 8;
+        stroke-linecap: round;
+        stroke-width: 3;
+      }
+
+      .route-stop {
+        --node-y: 2rem;
+        position: absolute;
+        z-index: 1;
+        top: calc(var(--node-y) - 1.7rem);
+        left: 50%;
+        display: flex;
+        min-width: 5.3rem;
+        align-items: center;
+        flex-direction: column;
+        gap: 0.45rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #b8aa8a;
+        font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+        font-weight: 700;
+        cursor: pointer;
+        transform: translateX(-50%);
+        transition: color 180ms ease, filter 180ms ease;
+      }
+
+      .route-map li:nth-child(1) .route-stop { --node-y: 6.5rem; }
+      .route-map li:nth-child(2) .route-stop { --node-y: 2.15rem; }
+      .route-map li:nth-child(3) .route-stop { --node-y: 7.4rem; }
+      .route-map li:nth-child(4) .route-stop { --node-y: 2.15rem; }
+      .route-map li:nth-child(5) .route-stop { --node-y: 7rem; }
+      .route-map li:nth-child(6) .route-stop { --node-y: 3.6rem; }
+
+      .route-stop:hover,
+      .route-stop[aria-current="step"] {
+        color: #f4d68f;
+        filter: drop-shadow(0 0 0.8rem rgb(232 186 95 / 35%));
+      }
+
+      .route-icon {
+        display: grid;
+        width: 3.25rem;
+        height: 3.25rem;
+        place-items: center;
+        border: 1px solid #7a6742;
+        border-radius: 50%;
+        background: #211f18;
+        color: #d7bd7d;
+        box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 30%);
+        transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+      }
+
+      .route-icon svg {
+        width: 2rem;
+        height: 2rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      .route-stop[aria-current="step"] .route-icon {
+        transform: scale(1.13);
+        border-color: #e6c46e;
+        background: #4b3c22;
+        color: #ffe9ab;
+      }
+
+      .route-stop.is-past .route-icon {
+        border-color: #63845f;
+        background: #253022;
+        color: #9fc58b;
+      }
+
+      .route-controls {
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+        align-items: center;
+        gap: 0.8rem;
+        margin: 0.5rem 0 0.8rem;
+        padding: 0.7rem 0;
+        border-top: 1px solid rgb(188 155 96 / 18%);
+        border-bottom: 1px solid rgb(188 155 96 / 18%);
+      }
+
+      .route-arrow {
+        display: grid;
+        width: 2.85rem;
+        height: 2.85rem;
+        place-items: center;
+        border: 1px solid #6c5837;
+        border-radius: 50%;
+        background: #252116;
+        color: #ead39b;
+        cursor: pointer;
+        transition: transform 180ms ease, background-color 180ms ease, opacity 180ms ease;
+      }
+
+      .route-arrow:hover:not(:disabled) {
+        transform: scale(1.07);
+        background: #3a301c;
+      }
+
+      .route-arrow:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      .route-arrow svg {
+        width: 1.3rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+      }
+
+      .route-status {
+        margin: 0;
+        color: #e9d5a7;
+        font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .route-status span { padding: 0 0.35rem; color: #927950; }
+
+      .chapter-track {
+        display: flex;
+        align-items: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-color: #826941 #191811;
+        scrollbar-width: thin;
+        transition: height 260ms ease;
+      }
+
+      .chapter-track:focus-visible {
+        outline: 2px solid #e4c77f;
+        outline-offset: 3px;
+        border-radius: 1rem;
+      }
+
+      .chapter {
+        min-width: 0;
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        padding: 0.2rem 0.1rem 0.75rem;
+      }
+
+      .chapter .section {
+        min-height: 22rem;
+        padding: clamp(1rem, 3vw, 2.2rem);
+        border: 1px solid #403a2b;
+        border-radius: clamp(1rem, 2.2vw, 1.6rem);
+        background:
+          radial-gradient(ellipse at 95% 8%, rgb(130 90 44 / 11%), transparent 19rem),
+          linear-gradient(145deg, #1d1b15, #191711);
+      }
+
+      .chapter-banner {
+        display: flex;
+        min-height: 3.4rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        margin: -0.1rem 0 1.2rem;
+        padding: 0.65rem 1rem;
+        border: 1px solid rgb(224 191 117 / 26%);
+        border-radius: 1rem;
+        color: #f0d69c;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .origins-banner { background: linear-gradient(100deg, #293628, #332b1d); }
+      .journey-banner { background: linear-gradient(100deg, #20352f, #34301e); }
+      .trials-banner { background: linear-gradient(100deg, #4b2e24, #39291d); }
+      .arsenal-banner { background: linear-gradient(100deg, #25384a, #2d2a21); }
+      .relics-banner { background: linear-gradient(100deg, #493527, #32291e); }
+      .next-banner { background: linear-gradient(100deg, #27383a, #392c20); }
+
+      .banner-symbol {
+        color: #f1c86b;
+        font-size: 1.3rem;
+        line-height: 1;
+      }
+
+      .chapter .section > h2 {
+        margin-bottom: 0.75rem;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        letter-spacing: -0.035em;
+      }
+
+      .chapter-lead {
+        max-width: 52rem;
+        margin-bottom: 1.5rem;
+        color: #b7aa8e;
+        font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      }
+
+      .chapter .art {
+        margin: 0.8rem 0 1.4rem;
+        border-color: #5b4d35;
+        box-shadow: 0 1rem 2rem rgb(0 0 0 / 18%);
+      }
+
+      .chapter .art img { height: clamp(13rem, 30vw, 24rem); }
+      .chapter .gateway img { height: auto; max-height: 22rem; }
+
+      .highlight-row {
+        display: flex;
+        max-width: 49rem;
+        align-items: center;
+        gap: 0.9rem;
+        margin: 1.5rem 0 1rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid #4c6545;
+        border-radius: 1.25rem;
+        background: linear-gradient(110deg, #202a20, #272319);
+      }
+
+      .highlight-orb {
+        display: grid;
+        width: 3.6rem;
+        height: 3.6rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid #8db477;
+        border-radius: 50%;
+        background: #2c3a28;
+        color: #e2efc8;
+        font-size: 1rem;
+        font-weight: 850;
+      }
+
+      .ibm-orb { border-color: #8baeb1; background: #23343a; color: #d8eff0; }
+      .highlight-arrow { color: #d4b567; font-size: 1.4rem; }
+      .highlight-copy { min-width: 0; margin-left: 0.25rem; }
+      .highlight-copy strong, .highlight-copy small { display: block; }
+      .highlight-copy strong { color: #f0dfb9; font-size: clamp(1rem, 2.3vw, 1.3rem); }
+      .highlight-copy small { margin-top: 0.15rem; color: #b4aa90; font-size: 0.9rem; }
+
+      .chapter-details {
+        margin-top: 1.3rem;
+        border: 1px solid #655435;
+        border-radius: 1rem;
+        background: #201d16;
+        overflow: hidden;
+      }
+
+      .chapter-details summary {
+        display: flex;
+        min-height: 3.8rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 1.1rem;
+        color: #ead49d;
+        font-weight: 750;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .chapter-details summary::-webkit-details-marker { display: none; }
+      .chapter-details summary::after { content: "+"; color: #e4bd67; font-size: 1.55rem; line-height: 1; }
+      .chapter-details[open] summary::after { content: "−"; }
+      .chapter-details summary span { margin-left: auto; color: #9e9074; font-size: 0.85rem; font-weight: 600; }
+      .chapter-details > .timeline,
+      .chapter-details > .quest-list { margin: 0; padding: 1rem; border-top: 1px solid #453b29; }
+
+      .impact-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin: 1.25rem 0;
+      }
+
+      .impact-card {
+        display: flex;
+        min-height: 7rem;
+        flex-direction: column;
+        justify-content: center;
+        padding: 1rem 1.15rem;
+        border: 1px solid #5c472b;
+        border-radius: 1.1rem;
+        background: linear-gradient(145deg, #33271b, #252017);
+      }
+
+      .impact-card:nth-child(2) { border-color: #42624b; background: linear-gradient(145deg, #26362b, #22241b); }
+      .impact-card:nth-child(3) { border-color: #3c5a62; background: linear-gradient(145deg, #233339, #22221c); }
+      .impact-card strong { color: #f0c875; font-size: clamp(1.7rem, 4vw, 2.65rem); line-height: 1; }
+      .impact-card span { margin-top: 0.5rem; color: #c5b79a; font-size: clamp(0.78rem, 1.5vw, 0.95rem); }
+
+      .chapter .skill-list { margin-top: 1.4rem; }
+      .chapter .skill {
+        position: relative;
+        min-height: 9rem;
+        padding: 1.2rem;
+        border: 1px solid #443d2c;
+        background: linear-gradient(145deg, #27251c, #1d1b15);
+      }
+
+      .skill-number {
+        display: inline-grid;
+        width: 2rem;
+        height: 2rem;
+        margin-bottom: 0.7rem;
+        place-items: center;
+        border-radius: 50%;
+        background: #39311f;
+        color: #e4c777;
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+
+      .chapter .credential-grid { margin-top: 1.4rem; }
+      .chapter .credential {
+        min-height: 8rem;
+        border: 1px solid #493f2c;
+        background: linear-gradient(145deg, #28251b, #1e1b15);
+      }
+
+      .rest-stop {
+        display: grid;
+        grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.25rem;
+        padding: 0.8rem;
+        border: 1px solid #55452c;
+        border-radius: 1.1rem;
+        background: linear-gradient(100deg, #211e17, #171510);
+      }
+
+      .rest-stop > img {
+        display: block;
+        width: 100%;
+        height: 5rem;
+        border-radius: 0.7rem;
+        object-fit: cover;
+      }
+
+      .rest-stop > div p:last-child { margin: 0; color: #c6b99b; }
+      .rest-stop .bonfire-pill {
+        width: auto;
+        min-height: 2.8rem;
+        margin: 0;
+        padding: 0.55rem 0.9rem;
+        border-color: #675331;
+        color: #ead8ac;
+        font-size: 0.9rem;
+      }
+
+      .rest-stop .bonfire-message { grid-column: 1 / -1; margin: 0; }
+
+      .chapter .contact { max-width: 50rem; }
+      .chapter .pending { color: #a99b7e; }
+
+      @media (max-width: 38rem) {
+        .journey { padding: 0.8rem; border-radius: 1.15rem; }
+        .journey-intro { align-items: flex-start; }
+        .journey-mark { width: 4.5rem; margin-top: 0.4rem; }
+        .journey-mark-circle { font-size: 2.3rem; }
+        .route-map { margin-inline: -0.45rem; }
+        .route-map ol { min-width: 39rem; }
+        .route-line { width: 39rem; }
+        .route-stop { font-size: 0.72rem; }
+        .route-icon { width: 2.9rem; height: 2.9rem; }
+        .route-icon svg { width: 1.8rem; height: 1.8rem; }
+        .route-controls { grid-template-columns: 2.7rem minmax(0, 1fr) 2.7rem; gap: 0.45rem; }
+        .route-arrow { width: 2.55rem; height: 2.55rem; }
+        .chapter { padding-inline: 0; }
+        .chapter .section { padding: 1rem; }
+        .chapter-banner { min-height: 2.9rem; padding: 0.55rem 0.7rem; font-size: 0.66rem; letter-spacing: 0.09em; }
+        .highlight-row { flex-wrap: wrap; }
+        .highlight-copy { flex-basis: 100%; margin: 0.25rem 0 0; }
+        .impact-cards { grid-template-columns: 1fr; }
+        .impact-card { min-height: 5.5rem; }
+        .rest-stop { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.7rem; }
+        .rest-stop > img { height: 4rem; }
+        .rest-stop .bonfire-pill { grid-column: 1 / -1; justify-self: stretch; }
+        .rest-stop .bonfire-message { grid-column: 1 / -1; }
       }
     </style>
   </head>
@@ -796,440 +1217,159 @@
           </p>
         </section>
 
-        <nav class="choose" aria-label="Choose your path">
-          <h2>Choose your path</h2>
-          <div class="paths">
-            <button class="path" type="button" data-dialog="dlg-origins">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M12 7.2C9.3 5.3 5.7 5.1 2.5 6v14c3.5-1 7.1-.7 9.5 1.2 2.4-1.9 6-2.2 9.5-1.2V6c-3.2-.9-6.8-.7-9.5 1.2Z" />
-                  <path d="M12 7.2v14" />
-                </svg>
-              </span>
-              <span>
-                <strong>The Origins</strong>
-                <small>Identity and background</small>
-              </span>
-              <span class="chevron" aria-hidden="true">
-                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
-              </span>
-            </button>
+        <section class="journey" aria-labelledby="journey-title">
+          <div class="journey-intro">
+            <div>
+              <p class="journey-kicker">A map of the making</p>
+              <h2 id="journey-title">Follow the trail</h2>
+              <p>Six chapters, one winding road. Pick a landmark or travel one stop at a time.</p>
+            </div>
+            <div class="journey-mark" aria-hidden="true">
+              <span class="spark spark-one">✦</span>
+              <span class="spark spark-two">✧</span>
+              <span class="journey-mark-circle">✺</span>
+            </div>
+          </div>
+          <p class="sr-only" id="journey-instructions">Choose a landmark, use the previous and next buttons, press the left or right arrow keys, or swipe between chapters.</p>
 
-            <button class="path" type="button" data-dialog="dlg-journey">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M7.2 3.5c1.8 0 2.7 2.5 2.7 5.5 0 2.7-1 4.3-2.5 4.3-1.4 0-2.6-1.6-2.6-4.4 0-2.9.8-5.4 2.4-5.4Z" />
-                  <path d="M6.1 13.3c-1.3.6-2 2.2-2 4.1 0 1.7.7 2.8 1.7 2.8 1.2 0 2.1-1.2 2.2-3.1" />
-                  <path d="M16.8 6.2c-1.7 0-2.6 2.3-2.6 5.1 0 2.5 1 4 2.4 4 1.3 0 2.4-1.5 2.4-4.1 0-2.7-.8-5-2.2-5Z" />
-                  <path d="M17.9 15.3c1.2.6 1.8 2 1.8 3.7 0 1.5-.6 2.5-1.6 2.5-1.1 0-1.9-1.1-2-2.8" />
-                </svg>
-              </span>
-              <span>
-                <strong>The Journey</strong>
-                <small>Career and experience</small>
-              </span>
-              <span class="chevron" aria-hidden="true">
-                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
-              </span>
-            </button>
+          <nav class="route-map" aria-label="Journey chapters" aria-describedby="journey-instructions">
+            <div class="route-line" aria-hidden="true">
+              <svg viewBox="0 0 1000 160" preserveAspectRatio="none" focusable="false">
+                <path d="M83 116 C150 116 170 38 250 38 S350 132 417 132 S510 38 583 38 S685 124 750 124 S850 64 917 64" />
+              </svg>
+            </div>
+            <ol>
+              <li><button class="route-stop" type="button" data-stop="0" aria-controls="chapter-origins" aria-current="step"><span class="route-icon book-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 14c-7-5-13-4-19-2v27c7-2 13-1 19 3 6-4 12-5 19-3V12c-6-2-12-3-19 2Z"/><path d="M24 14v28M11 18c4-1 7 0 10 2m16-2c-4-1-7 0-10 2"/></svg></span><span class="route-name">Origins</span></button></li>
+              <li><button class="route-stop" type="button" data-stop="1" aria-controls="chapter-journey"><span class="route-icon footprints-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 8c4 0 6 5 6 10 0 4-2 6-5 6s-5-3-5-7 1-9 4-9Zm-4 19c-3 2-4 6-4 10 0 3 1 5 3 5 3 0 5-3 5-7m24-23c-4 0-6 5-6 10 0 4 2 6 5 6s5-3 5-7-1-9-4-9Zm4 19c3 2 4 6 4 10 0 3-1 5-3 5-3 0-5-3-5-7"/></svg></span><span class="route-name">Journey</span></button></li>
+              <li><button class="route-stop" type="button" data-stop="2" aria-controls="chapter-trials"><span class="route-icon trials-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m8 8 14 14m-8-14L8 14l14 14m18 12L26 26m8 14 6-6-14-14M29 10l10-5 5 5-5 10M19 29 9 40l-5-5 6-10"/></svg></span><span class="route-name">Trials</span></button></li>
+              <li><button class="route-stop" type="button" data-stop="3" aria-controls="chapter-arsenal"><span class="route-icon shield-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 5 17 7v12c0 10-7 16-17 20C14 40 7 34 7 24V12l17-7Z"/><path d="m16 24 5 5 11-12"/></svg></span><span class="route-name">Arsenal</span></button></li>
+              <li><button class="route-stop" type="button" data-stop="4" aria-controls="chapter-relics"><span class="route-icon relic-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6h20l10 12-20 25L4 18 14 6Z"/><path d="M4 18h40M17 6l7 37 7-37M14 6 4 18m30-12 10 12"/></svg></span><span class="route-name">Relics</span></button></li>
+              <li><button class="route-stop" type="button" data-stop="5" aria-controls="chapter-next"><span class="route-icon gate-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 42V17a16 16 0 0 1 32 0v25M4 42h40M15 42V19a9 9 0 0 1 18 0v23M21 24v.1m7-.1v.1"/><path d="M24 3v7M4 10l5 4m35-4-5 4"/></svg></span><span class="route-name">Next Chapter</span></button></li>
+            </ol>
+          </nav>
 
-            <button class="path" type="button" data-dialog="dlg-trials">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="m4 3 7 7m-4-7-3 3 7 7m9 8-7-7m4 7 3-3-7-7" />
-                  <path d="m14 5 5-3 2 2-3 5m-8 8-5 5-2-2 3-5" />
-                </svg>
-              </span>
-              <span>
-                <strong>The Trials</strong>
-                <small>Projects and achievements</small>
-              </span>
-              <span class="chevron" aria-hidden="true">
-                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
-              </span>
+          <div class="route-controls">
+            <button class="route-arrow" id="route-previous" type="button" aria-label="Previous chapter" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
             </button>
-
-            <button class="path" type="button" data-dialog="dlg-arsenal">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M12 2.5 20 6v5.8c0 5.2-3.2 8.4-8 10.7-4.8-2.3-8-5.5-8-10.7V6l8-3.5Z" />
-                </svg>
-              </span>
-              <span>
-                <strong>The Arsenal</strong>
-                <small>Skills and expertise</small>
-              </span>
-              <span class="chevron" aria-hidden="true">
-                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
-              </span>
-            </button>
-
-            <button class="path" type="button" data-dialog="dlg-relics">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
-                  <path d="m2 8.2 20 0M8 3l4 18 4-18M6.5 3 2 8.2m15-5.2L22 8.2" />
-                </svg>
-              </span>
-              <span>
-                <strong>The Relics</strong>
-                <small>Credentials and certifications</small>
-              </span>
-              <span class="chevron" aria-hidden="true">
-                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
-              </span>
-            </button>
-
-            <button class="path" type="button" data-dialog="dlg-next">
-              <span class="icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M4 21V5.5a2 2 0 0 1 1.4-1.9l8-2.3A2 2 0 0 1 16 3.2V21M2 21h20M8 8v.1m4-.9v.1m-4 4v.1m4-.9v.1m-4 4v.1m4-.9v.1m-4 4v.1m4-.9v.1" />
-                  <path d="M17 10h3v11h-3" />
-                </svg>
-              </span>
-              <span>
-                <strong>The Next Chapter</strong>
-                <small>Contact and connection</small>
-              </span>
-              <span class="chevron" aria-hidden="true">
-                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
-              </span>
+            <p class="route-status" id="route-status" aria-live="polite">Chapter 1 of 6 <span>·</span> The Origins</p>
+            <button class="route-arrow" id="route-next" type="button" aria-label="Next chapter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
             </button>
           </div>
 
-          <button
-            class="bonfire-pill"
-            id="bonfire-toggle"
-            type="button"
-            aria-pressed="false"
-            aria-label="Rest at the bonfire"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 22c4.2 0 7-2.9 7-6.8 0-2.7-1.5-4.8-4.4-7.2.1 2.1-.7 3.4-1.9 4.2C12.5 8.4 10.4 4.8 7 2c.6 4.1-.7 6.3-2.3 8.8C3.6 12.5 3 14 3 15.5 3 19.3 6.5 22 12 22Z" />
-            </svg>
-            <span>Rest at the bonfire</span>
-          </button>
-          <p class="bonfire-message" id="bonfire-message" aria-live="polite" hidden>
-            The fire remembers. Your journey continues.
-          </p>
-        </nav>
+          <div class="chapter-track" id="chapter-track" role="group" aria-label="Portfolio chapters" aria-describedby="journey-instructions" tabindex="0">
+            <article class="chapter" id="chapter-origins" aria-labelledby="title-origins">
+              <section class="section">
+                <div class="chapter-banner origins-banner" aria-hidden="true"><span class="banner-symbol">✦</span><span>01 · The beginning</span><span class="banner-symbol">✦</span></div>
+                <h2 id="title-origins">The Origins</h2>
+                <div class="art origins">
+                  <img src="assets/archive.jpeg" alt="A quiet archive library filled with books and candlelight." />
+                </div>
+                <h3>The one behind the journey</h3>
+                <p class="origins-copy">Result-oriented professional working at the intersection of Agentic AI, Financial Services, SAP Transformation, Quality Engineering, and Technology Consulting.</p>
+                <div class="origin-topics" role="group" aria-label="Professional focus areas">
+                  <button class="origin-chip" type="button" aria-expanded="false" aria-controls="origin-topic-detail" data-title="Agentic AI" data-detail="Developing agentic AI assets for quality engineering, solution development, and pre-sales work.">Agentic AI</button>
+                  <button class="origin-chip" type="button" aria-expanded="false" aria-controls="origin-topic-detail" data-title="Financial Services" data-detail="Financial sector delivery across banking, payments, and transformation initiatives.">Financial Services</button>
+                  <button class="origin-chip" type="button" aria-expanded="false" aria-controls="origin-topic-detail" data-title="SAP Transformation" data-detail="Quality engineering and delivery across SAP Banking and financial services transformation projects.">SAP Transformation</button>
+                  <button class="origin-chip" type="button" aria-expanded="false" aria-controls="origin-topic-detail" data-title="Quality Engineering" data-detail="End-to-end quality assurance, risk-based testing, defect governance, and performance testing.">Quality Engineering</button>
+                  <button class="origin-chip" type="button" aria-expanded="false" aria-controls="origin-topic-detail" data-title="Technology Consulting" data-detail="Client-facing consulting, solution development, and pre-sales support from analysis through delivery.">Technology Consulting</button>
+                </div>
+                <div class="origin-popout" id="origin-topic-detail" role="region" aria-live="polite" aria-atomic="true" hidden><h3></h3><p></p></div>
+                <div class="label">Current realm</div>
+                <p>Riyadh, Saudi Arabia</p>
+              </section>
+            </article>
 
-        <dialog class="path-dialog" id="dlg-origins" aria-labelledby="title-origins">
-          <button class="dialog-close" type="button" aria-label="Close Origins dialog">×</button>
-          <section class="section">
-            <button class="back-link" type="button" data-dialog-close>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-              Return to the main hall
-            </button>
-            <h2 id="title-origins">The Origins</h2>
-            <div class="art origins">
-              <img src="assets/archive.jpeg" alt="A quiet archive library filled with books and candlelight." />
-            </div>
-            <h3>The one behind the journey</h3>
-            <p class="origins-copy">
-              A technology consultant working at the intersection of financial services, 
-              enterprise transformation, quality engineering and emerging AI.
-            </p>
-            <div class="label">Current realm</div>
-            <p>Riyadh, Saudi Arabia</p>
-          </section>
-        </dialog>
+            <article class="chapter" id="chapter-journey" aria-labelledby="title-journey">
+              <section class="section">
+                <div class="chapter-banner journey-banner" aria-hidden="true"><span class="banner-symbol">↗</span><span>02 · Roads traveled</span><span class="banner-symbol">↗</span></div>
+                <h2 id="title-journey">The Journey</h2>
+                <p class="chapter-lead">From AI studies to an internship, published research, and three roles at IBM.</p>
+                <div class="highlight-row"><span class="highlight-orb">IAU</span><span class="highlight-arrow">→</span><span class="highlight-orb">Azom</span><span class="highlight-arrow">→</span><span class="highlight-orb ibm-orb">IBM</span><span class="highlight-copy"><strong>From first steps to consultant</strong><small>Research · Startup · Corporate</small></span></div>
+                <details class="chapter-details"><summary>Explore the full timeline <span>6 milestones</span></summary>
+                  <ol class="timeline">
+                    <li><span class="num">1</span><div><strong>IAU University — B.S. in Artificial Intelligence, 2018 - 2023</strong><p>Lead Author, Springer Nature paper, 2023 “ML-Based Prediction of Ideal Discipline for UG Students: A Sustainable Educational Perspective”<a href="https://link.springer.com/chapter/10.1007/978-981-99-6909-8_25" target="_blank" rel="noreferrer">View paper</a>.</p></div></li>
+                    <li><span class="num">2</span><div><strong>Azom — Software Engineer Intern, 2023 - 2023</strong><p>Delivered an AI-powered chat & voice bot for customer service, cutting support costs by ~65% and reducing inbound tickets by ~40% YoY.</p></div></li>
+                    <li><span class="num">3</span><div><strong>IBM — Associate, 2023 - 2024</strong><p>🏆 Recognized as IBM Consulting Associates Programme Graduate - Champion Learner, Gold (Top 0.1% globally), 2024.</p></div></li>
+                    <li><span class="num">4</span><div><strong>IBM — Senior Associate, 2024 - 2025</strong><p>🏆 Recognized as Top Performer for outstanding project delivery and client impact, 2025.</p></div></li>
+                    <li><span class="num">5</span><div><strong>IBM — Consultant, 2025 - Present</strong><p>🏆 Recognized as IBM Banking Silver Badge holder for advanced banking sector proficiency and delivery excellence, 2026.</p></div></li>
+                  </ol>
+                </details>
+              </section>
+            </article>
 
-        <dialog class="path-dialog" id="dlg-journey" aria-labelledby="title-journey">
-          <button class="dialog-close" type="button" aria-label="Close Journey dialog">×</button>
-          <section class="section">
-            <button class="back-link" type="button" data-dialog-close>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-              Return to the main hall
-            </button>
-            <h2 id="title-journey">The Journey</h2>
-            <p>A timeline of professional progression.</p>
-            <ol class="timeline">
-              <li>
-                <span class="num">1</span>
-                <div>
-                  <strong>2023 — The Initiation</strong>
-                  <p>Entered the world of IBM Consulting.</p>
-                </div>
-              </li>
-              <li>
-                <span class="num">2</span>
-                <div>
-                  <strong>2024 — The First Trial</strong>
-                  <p>Associate Consultant → Consultant.</p>
-                </div>
-              </li>
-              <li>
-                <span class="num">3</span>
-                <div>
-                  <strong>2025 — The Ascension</strong>
-                  <p>Senior Consultant progression and broader delivery ownership.</p>
-                </div>
-              </li>
-              <li>
-                <span class="num">4</span>
-                <div>
-                  <strong>2026 — New Frontiers</strong>
-                  <p>Agentic AI, automation, solution development and pre-sales.</p>
-                </div>
-              </li>
-            </ol>
-          </section>
-        </dialog>
+            <article class="chapter" id="chapter-trials" aria-labelledby="title-trials">
+              <section class="section">
+                <div class="chapter-banner trials-banner" aria-hidden="true"><span class="banner-symbol">✹</span><span>03 · Proof in the doing</span><span class="banner-symbol">✹</span></div>
+                <h2 id="title-trials">The Trials</h2>
+                <p class="chapter-lead">Banking, payments, and AI projects built for real-world impact.</p>
+                <div class="impact-cards"><div class="impact-card"><strong>65%</strong><span>lower support costs</span></div><div class="impact-card"><strong>40%</strong><span>fewer inbound tickets</span></div><div class="impact-card"><strong>24/7</strong><span>government banking access</span></div></div>
+                <details class="chapter-details"><summary>Open the project journal <span>10 projects</span></summary>
+                  <div class="quest-list">
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q1"><strong>AI-driven AML &amp; Compliance Integration</strong><span>SAP Banking · Napier AML</span></button><div class="quest-detail" id="q1">Supported SAP Banking integration with Napier's AI-driven AML solution, enabling validated compliance decisions.<p><span class="badge">Financial services</span></p>SAP Banking · Anti-money laundering · Compliance</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q2"><strong>Electronic Check Clearing Transformation</strong><span>Cheque truncation · Payments</span></button><div class="quest-detail" id="q2">Supported the Electronic Check Clearing System, helping enable one-business-day check clearing.<p><span class="badge">Banking transformation</span></p>Electronic checks · Clearing · Payments</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q3"><strong>SAP Analytics Cloud Financial Planning &amp; Forecasting Implementation</strong><span>SAP Analytics Cloud · Financial planning</span></button><div class="quest-detail" id="q3">Financial planning and forecasting implementation using SAP Analytics Cloud.<p><span class="badge">SAP implementation</span></p>SAP Analytics Cloud · Planning · Forecasting</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q4"><strong>SWIFT ISO 20022 MT-to-MX Global Payments Migration</strong><span>SWIFT · ISO 20022 · Global payments</span></button><div class="quest-detail" id="q4">Global payments migration from SWIFT MT to MX message formats as part of ISO 20022 adoption.<p><span class="badge">Payments modernization</span></p>SWIFT · MT-to-MX · ISO 20022</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q5"><strong>Enterprise SAP PI/PO to IBM MQ Migration</strong><span>SAP integration · IBM MQ</span></button><div class="quest-detail" id="q5">Enterprise integration migration from SAP PI/PO to IBM MQ.<p><span class="badge">Enterprise integration</span></p>SAP PI/PO · IBM MQ</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q6"><strong>Government Digital Banking Services Platform Transformation</strong><span>Government banking · Digital services</span></button><div class="quest-detail" id="q6">Supported a government online banking project that enabled 24/7 access to government banking services.<p><span class="badge">Digital banking</span></p>Government services · Online banking · 24/7 access</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q7"><strong>Enterprise Job Scheduling BPA-to-RMJ Migration</strong><span>Enterprise scheduling · Migration</span></button><div class="quest-detail" id="q7">Enterprise job scheduling migration from BPA to RMJ.<p><span class="badge">Platform migration</span></p>BPA · RMJ · Job scheduling</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q8"><strong>GenAI-powered Customer Service Transformation</strong><span>AI chat and voice agent · Customer service</span></button><div class="quest-detail" id="q8">Delivered an AI-powered chat and voice agent for customer service, cutting support costs by about 65% and reducing inbound tickets by about 40% year over year.<p><span class="badge">Customer service</span></p>Generative AI · Chat · Voice</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q9"><strong>National Financial Stability Data Collection Modernization</strong><span>Financial data · Quality assurance</span></button><div class="quest-detail" id="q9">Led the project from analysis through delivery, driving end-to-end quality assurance and enabling standardized, centralized financial data submissions.<p><span class="badge">Financial sector</span></p>Data collection · Quality assurance · Modernization</div></div>
+                    <div><button class="quest" type="button" aria-expanded="false" aria-controls="q10"><strong>SARIE End-to-End Performance Testing</strong><span>Instant payments · Versions 1.15.4–1.15.6</span></button><div class="quest-detail" id="q10">Led end-to-end performance testing for SARIE across versions 1.15.4 to 1.15.6, strengthening the resilience of the nationwide Instant Payment System.<p><span class="badge">Performance testing</span></p>SARIE · Instant payments · Quality engineering</div></div>
+                  </div>
+                </details>
+              </section>
+            </article>
 
-        <dialog class="path-dialog" id="dlg-trials" aria-labelledby="title-trials">
-          <button class="dialog-close" type="button" aria-label="Close Trials dialog">×</button>
-          <section class="section">
-            <button class="back-link" type="button" data-dialog-close>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-              Return to the main hall
-            </button>
-            <h2 id="title-trials">The Trials</h2>
-            <p>Select a mission to reveal its record.</p>
-            <div class="quest-list">
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q1">
-                  <strong>AI-driven AML &amp; Compliance Integration</strong>
-                  <span>SAP Banking · Napier AML</span>
-                </button>
-                <div class="quest-detail" id="q1">
-                  Supported SAP Banking integration with Napier's AI-driven AML
-                  solution, enabling validated compliance decisions.
-                  <p><span class="badge">Financial services</span></p>
-                  SAP Banking · Anti-money laundering · Compliance
+            <article class="chapter" id="chapter-arsenal" aria-labelledby="title-arsenal">
+              <section class="section">
+                <div class="chapter-banner arsenal-banner" aria-hidden="true"><span class="banner-symbol">⬡</span><span>04 · Tools of the trade</span><span class="banner-symbol">⬡</span></div>
+                <h2 id="title-arsenal">The Arsenal</h2>
+                <p class="chapter-lead">A versatile kit for complex transformations, careful testing, and new technology.</p>
+                <div class="skill-list">
+                  <article class="skill"><span class="skill-number">01</span><h3>Financial Services</h3><p>Banking transformation · Payments · Regulatory</p></article>
+                  <article class="skill"><span class="skill-number">02</span><h3>SAP</h3><p>S/4HANA · FI · TRM · SAC · SuccessFactors</p></article>
+                  <article class="skill"><span class="skill-number">03</span><h3>Quality Engineering</h3><p>SIT · UAT · TMMi · Tosca · Jira</p></article>
+                  <article class="skill"><span class="skill-number">04</span><h3>Emerging Technology</h3><p>Agentic AI · Automation · AI testing</p></article>
                 </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q2">
-                  <strong>Electronic Check Clearing Transformation</strong>
-                  <span>Cheque truncation · Payments</span>
-                </button>
-                <div class="quest-detail" id="q2">
-                  Supported the Electronic Check Clearing System, helping enable
-                  one-business-day check clearing.
-                  <p><span class="badge">Banking transformation</span></p>
-                  Electronic checks · Clearing · Payments
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q3">
-                  <strong>SAP Analytics Cloud Financial Planning &amp; Forecasting Implementation</strong>
-                  <span>SAP Analytics Cloud · Financial planning</span>
-                </button>
-                <div class="quest-detail" id="q3">
-                  Financial planning and forecasting implementation using SAP
-                  Analytics Cloud.
-                  <p><span class="badge">SAP implementation</span></p>
-                  SAP Analytics Cloud · Planning · Forecasting
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q4">
-                  <strong>SWIFT ISO 20022 MT-to-MX Global Payments Migration</strong>
-                  <span>SWIFT · ISO 20022 · Global payments</span>
-                </button>
-                <div class="quest-detail" id="q4">
-                  Global payments migration from SWIFT MT to MX message formats
-                  as part of ISO 20022 adoption.
-                  <p><span class="badge">Payments modernization</span></p>
-                  SWIFT · MT-to-MX · ISO 20022
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q5">
-                  <strong>Enterprise SAP PI/PO to IBM MQ Migration</strong>
-                  <span>SAP integration · IBM MQ</span>
-                </button>
-                <div class="quest-detail" id="q5">
-                  Enterprise integration migration from SAP PI/PO to IBM MQ.
-                  <p><span class="badge">Enterprise integration</span></p>
-                  SAP PI/PO · IBM MQ
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q6">
-                  <strong>Government Digital Banking Services Platform Transformation</strong>
-                  <span>Government banking · Digital services</span>
-                </button>
-                <div class="quest-detail" id="q6">
-                  Supported a government online banking project that enabled
-                  24/7 access to government banking services.
-                  <p><span class="badge">Digital banking</span></p>
-                  Government services · Online banking · 24/7 access
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q7">
-                  <strong>Enterprise Job Scheduling BPA-to-RMJ Migration</strong>
-                  <span>Enterprise scheduling · Migration</span>
-                </button>
-                <div class="quest-detail" id="q7">
-                  Enterprise job scheduling migration from BPA to RMJ.
-                  <p><span class="badge">Platform migration</span></p>
-                  BPA · RMJ · Job scheduling
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q8">
-                  <strong>GenAI-powered Customer Service Transformation</strong>
-                  <span>AI chat and voice agent · Customer service</span>
-                </button>
-                <div class="quest-detail" id="q8">
-                  Delivered an AI-powered chat and voice agent for customer
-                  service, cutting support costs by about 65% and reducing
-                  inbound tickets by about 40% year over year.
-                  <p><span class="badge">Customer service</span></p>
-                  Generative AI · Chat · Voice
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q9">
-                  <strong>National Financial Stability Data Collection Modernization</strong>
-                  <span>Financial data · Quality assurance</span>
-                </button>
-                <div class="quest-detail" id="q9">
-                  Led the project from analysis through delivery, driving
-                  end-to-end quality assurance and enabling standardized,
-                  centralized financial data submissions.
-                  <p><span class="badge">Financial sector</span></p>
-                  Data collection · Quality assurance · Modernization
-                </div>
-              </div>
-              <div>
-                <button class="quest" type="button" aria-expanded="false" aria-controls="q10">
-                  <strong>SARIE End-to-End Performance Testing</strong>
-                  <span>Instant payments · Versions 1.15.4–1.15.6</span>
-                </button>
-                <div class="quest-detail" id="q10">
-                  Led end-to-end performance testing for SARIE across versions
-                  1.15.4 to 1.15.6, strengthening the resilience of the
-                  nationwide Instant Payment System.
-                  <p><span class="badge">Performance testing</span></p>
-                  SARIE · Instant payments · Quality engineering
-                </div>
-              </div>
-            </div>
-          </section>
-        </dialog>
+              </section>
+            </article>
 
-        <dialog class="path-dialog" id="dlg-arsenal" aria-labelledby="title-arsenal">
-          <button class="dialog-close" type="button" aria-label="Close Arsenal dialog">×</button>
-          <section class="section">
-            <button class="back-link" type="button" data-dialog-close>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-              Return to the main hall
-            </button>
-            <h2 id="title-arsenal">The Arsenal</h2>
-            <div class="skill-list">
-              <article class="skill">
-                <h3>Financial Services</h3>
-                <p>Banking transformation · Payments · Regulatory</p>
-              </article>
-              <article class="skill">
-                <h3>SAP</h3>
-                <p>S/4HANA · FI · TRM · SAC · SuccessFactors</p>
-              </article>
-              <article class="skill">
-                <h3>Quality Engineering</h3>
-                <p>SIT · UAT · TMMi · Tosca · Jira</p>
-              </article>
-              <article class="skill">
-                <h3>Emerging Technology</h3>
-                <p>Agentic AI · Automation · AI testing</p>
-              </article>
-            </div>
-          </section>
-        </dialog>
+            <article class="chapter" id="chapter-relics" aria-labelledby="title-relics">
+              <section class="section">
+                <div class="chapter-banner relics-banner" aria-hidden="true"><span class="banner-symbol">◇</span><span>05 · Marks earned</span><span class="banner-symbol">◇</span></div>
+                <h2 id="title-relics">The Relics</h2>
+                <p class="chapter-lead">Milestones collected along the way.</p>
+                <div class="credential-grid">
+                  <article class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z"/><path d="m2 8.2 20 0M8 3l4 18 4-18"/></svg><span>SAP Certifications</span></article>
+                  <article class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z"/><path d="m2 8.2 20 0M8 3l4 18 4-18"/></svg><span>ISTQB</span></article>
+                  <article class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z"/><path d="m2 8.2 20 0M8 3l4 18 4-18"/></svg><span>PSM I</span></article>
+                  <article class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z"/><path d="m2 8.2 20 0M8 3l4 18 4-18"/></svg><span>AWS &amp; GenAI</span></article>
+                  <article class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z"/><path d="m2 8.2 20 0M8 3l4 18 4-18"/></svg><span>IBM Agentic AI</span></article>
+                  <article class="credential"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z"/><path d="m2 8.2 20 0M8 3l4 18 4-18"/></svg><span>Google Gemini</span></article>
+                </div>
+              </section>
+            </article>
 
-        <dialog class="path-dialog" id="dlg-relics" aria-labelledby="title-relics">
-          <button class="dialog-close" type="button" aria-label="Close Relics dialog">×</button>
-          <section class="section">
-            <button class="back-link" type="button" data-dialog-close>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-              Return to the main hall
-            </button>
-            <h2 id="title-relics">The Relics</h2>
-            <div class="credential-grid">
-              <article class="credential">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
-                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
-                </svg>
-                <span>SAP Certifications</span>
-              </article>
-              <article class="credential">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
-                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
-                </svg>
-                <span>ISTQB</span>
-              </article>
-              <article class="credential">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
-                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
-                </svg>
-                <span>PSM I</span>
-              </article>
-              <article class="credential">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
-                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
-                </svg>
-                <span>AWS &amp; GenAI</span>
-              </article>
-              <article class="credential">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
-                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
-                </svg>
-                <span>IBM Agentic AI</span>
-              </article>
-              <article class="credential">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
-                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
-                </svg>
-                <span>Google Gemini</span>
-              </article>
-            </div>
-          </section>
-        </dialog>
+            <article class="chapter" id="chapter-next" aria-labelledby="title-next">
+              <section class="section">
+                <div class="chapter-banner next-banner" aria-hidden="true"><span class="banner-symbol">✧</span><span>06 · The road ahead</span><span class="banner-symbol">✧</span></div>
+                <h2 id="title-next">The Next Chapter</h2>
+                <div class="art gateway"><img src="assets/gateway.jpeg" alt="A lone traveler approaches an open gate beneath a castle." /></div>
+                <div class="contact"><h3>Every journey begins with a connection.</h3><p>Interested in technology, financial services, transformation, or building something new?</p><button class="copy" id="copy-intro" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy introduction message</button><p class="copy-status" id="copy-status" aria-live="polite"></p><label class="sr-only" for="intro-message">Introduction message</label><textarea class="intro-message" id="intro-message" readonly hidden></textarea><p class="pending">Direct contact links are coming soon. Copy an introduction to share in the meantime.</p></div>
+              </section>
+            </article>
+          </div>
 
-        <dialog class="path-dialog" id="dlg-next" aria-labelledby="title-next">
-          <button class="dialog-close" type="button" aria-label="Close Next Chapter dialog">×</button>
-          <section class="section">
-            <button class="back-link" type="button" data-dialog-close>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
-              Return to the main hall
-            </button>
-            <h2 id="title-next">The Next Chapter</h2>
-            <div class="art gateway">
-              <img src="assets/gateway.jpeg" alt="A lone traveler approaches an open gate beneath a castle." />
-            </div>
-            <div class="contact">
-              <h3>Every journey begins with a connection.</h3>
-              <p>
-                Interested in technology, financial services, transformation or
-                building something new?
-              </p>
-              <button class="copy" id="copy-intro" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="8" y="8" width="13" height="13" rx="2" />
-                  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
-                </svg>
-                Copy introduction message
-              </button>
-              <p class="copy-status" id="copy-status" aria-live="polite"></p>
-              <label class="sr-only" for="intro-message">Introduction message</label>
-              <textarea class="intro-message" id="intro-message" readonly hidden></textarea>
-              <p class="pending">
-                Direct contact links are coming soon. Copy an introduction to
-                share in the meantime.
-              </p>
-            </div>
-          </section>
-        </dialog>
+          <aside class="rest-stop" aria-label="Optional rest stop">
+            <img src="assets/bonfire.jpeg" alt="A small fire glowing on a dark trail." />
+            <div><p class="rest-kicker">A pause along the way</p><p class="rest-copy">Even adventurers need a moment by the fire.</p></div>
+            <button class="bonfire-pill" id="bonfire-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.2 0 7-2.9 7-6.8 0-2.7-1.5-4.8-4.4-7.2.1 2.1-.7 3.4-1.9 4.2C12.5 8.4 10.4 4.8 7 2c.6 4.1-.7 6.3-2.3 8.8C3.6 12.5 3 14 3 15.5 3 19.3 6.5 22 12 22Z"/></svg><span>Take a breather</span></button>
+            <p class="bonfire-message" id="bonfire-message" aria-live="polite" hidden>The fire remembers. Your journey continues.</p>
+          </aside>
+        </section>
+
       </main>
 
       <footer class="footer">
@@ -1248,29 +1388,141 @@
         bonfireMessage.hidden = !resting;
       });
 
-      let dialogOpener;
+      const chapterTrack = document.getElementById("chapter-track");
+      const chapters = [...chapterTrack.querySelectorAll(".chapter")];
+      const routeStops = [...document.querySelectorAll(".route-stop")];
+      const routeStatus = document.getElementById("route-status");
+      const previousChapter = document.getElementById("route-previous");
+      const nextChapter = document.getElementById("route-next");
+      const chapterNames = chapters.map((chapter) =>
+        chapter.querySelector("h2").textContent.trim(),
+      );
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeChapter = 0;
+      let programmaticDestination = null;
+      let navigationTimer;
 
-      document.querySelectorAll("[data-dialog]").forEach((button) => {
-        button.addEventListener("click", () => {
-          const dialog = document.getElementById(button.dataset.dialog);
-          if (!dialog) return;
-          dialogOpener = button;
-          dialog.showModal();
-          dialog.querySelector(".dialog-close")?.focus();
+      function updateJourney(index) {
+        activeChapter = Math.max(0, Math.min(index, chapters.length - 1));
+        routeStops.forEach((stop, stopIndex) => {
+          if (stopIndex === activeChapter) {
+            stop.setAttribute("aria-current", "step");
+          } else {
+            stop.removeAttribute("aria-current");
+          }
+          stop.classList.toggle("is-past", stopIndex < activeChapter);
         });
+        routeStatus.textContent = `Chapter ${activeChapter + 1} of ${chapters.length} · ${chapterNames[activeChapter]}`;
+        previousChapter.disabled = activeChapter === 0;
+        nextChapter.disabled = activeChapter === chapters.length - 1;
+        chapterTrack.style.height = `${chapters[activeChapter].scrollHeight}px`;
+      }
+
+      function moveToChapter(index) {
+        const destination = Math.max(0, Math.min(index, chapters.length - 1));
+        programmaticDestination = destination;
+        window.clearTimeout(navigationTimer);
+        const trackBounds = chapterTrack.getBoundingClientRect();
+        const chapterBounds = chapters[destination].getBoundingClientRect();
+        const left = chapterTrack.scrollLeft + chapterBounds.left - trackBounds.left;
+        chapterTrack.scrollTo({
+          left,
+          behavior: reduceMotion.matches ? "auto" : "smooth",
+        });
+        updateJourney(destination);
+        navigationTimer = window.setTimeout(() => {
+          programmaticDestination = null;
+        }, reduceMotion.matches ? 0 : 800);
+      }
+
+      routeStops.forEach((stop, index) => {
+        stop.addEventListener("click", () => moveToChapter(index));
+      });
+      previousChapter.addEventListener("click", () => moveToChapter(activeChapter - 1));
+      nextChapter.addEventListener("click", () => moveToChapter(activeChapter + 1));
+
+      document.querySelector(".route-map").addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const destination = activeChapter + (event.key === "ArrowRight" ? 1 : -1);
+        const boundedDestination = Math.max(0, Math.min(destination, chapters.length - 1));
+        routeStops[boundedDestination].focus();
+        moveToChapter(boundedDestination);
       });
 
-      document.querySelectorAll(".path-dialog").forEach((dialog) => {
-        dialog.querySelector(".dialog-close")?.addEventListener("click", () => {
-          dialog.close();
+      chapterTrack.addEventListener("keydown", (event) => {
+        if (event.target !== chapterTrack) return;
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          moveToChapter(activeChapter - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          moveToChapter(activeChapter + 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          moveToChapter(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          moveToChapter(chapters.length - 1);
+        }
+      });
+
+      let scrollFrame = 0;
+      chapterTrack.addEventListener("scroll", () => {
+        if (scrollFrame) cancelAnimationFrame(scrollFrame);
+        scrollFrame = requestAnimationFrame(() => {
+          if (programmaticDestination !== null) {
+            updateJourney(programmaticDestination);
+            scrollFrame = 0;
+            return;
+          }
+          const trackLeft = chapterTrack.getBoundingClientRect().left;
+          const nearestIndex = chapters.reduce((nearest, chapter, index) => {
+            const nearestDistance = Math.abs(
+              chapters[nearest].getBoundingClientRect().left - trackLeft,
+            );
+            const distance = Math.abs(chapter.getBoundingClientRect().left - trackLeft);
+            return distance < nearestDistance ? index : nearest;
+          }, 0);
+          if (nearestIndex !== activeChapter) updateJourney(nearestIndex);
+          scrollFrame = 0;
         });
-        dialog.querySelector("[data-dialog-close]")?.addEventListener("click", () => {
-          dialog.close();
+      });
+      chapterTrack.addEventListener("scrollend", () => {
+        programmaticDestination = null;
+      });
+
+      document.querySelectorAll(".chapter-details").forEach((details) => {
+        details.addEventListener("toggle", () => updateJourney(activeChapter));
+      });
+      window.addEventListener("resize", () => updateJourney(activeChapter));
+      updateJourney(0);
+
+      const originChips = document.querySelectorAll(".origin-chip");
+      const originDetail = document.getElementById("origin-topic-detail");
+      const originDetailTitle = originDetail.querySelector("h3");
+      const originDetailCopy = originDetail.querySelector("p");
+
+      originChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const wasExpanded = chip.getAttribute("aria-expanded") === "true";
+
+          originChips.forEach((otherChip) => {
+            otherChip.setAttribute("aria-expanded", "false");
+          });
+
+          if (wasExpanded) {
+            originDetail.hidden = true;
+            updateJourney(activeChapter);
+            return;
+          }
+
+          chip.setAttribute("aria-expanded", "true");
+          originDetailTitle.textContent = chip.dataset.title;
+          originDetailCopy.textContent = chip.dataset.detail;
+          originDetail.hidden = false;
+          updateJourney(activeChapter);
         });
-        dialog.addEventListener("click", (event) => {
-          if (event.target === dialog) dialog.close();
-        });
-        dialog.addEventListener("close", () => dialogOpener?.focus());
       });
 
       document.querySelectorAll(".quest-list").forEach((list) => {
@@ -1291,6 +1543,7 @@
             document
               .getElementById(button.getAttribute("aria-controls"))
               .classList.toggle("open", !expanded);
+            updateJourney(activeChapter);
           });
         });
       });
@@ -1313,6 +1566,7 @@
           introMessage.select();
           copyStatus.textContent =
             "Copy is unavailable. The message is selected below for you to copy.";
+          updateJourney(activeChapter);
         }
       });
     </script>
