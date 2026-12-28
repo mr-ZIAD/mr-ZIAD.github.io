@@ -3,72 +3,1287 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f4ef" />
-    <meta name="description" content="A little hello from MR. Ziad." />
-    <title>Hello, world! — Ziad</title>
+    <meta name="theme-color" content="#100f0c" />
+    <meta
+      name="description"
+      content="The Archive of Ziad — an adventurer's record."
+    />
+    <title>The Archive of Ziad — Hussam Ziad</title>
     <style>
       :root {
-        color-scheme: light;
+        color-scheme: dark;
         font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
           "Segoe UI", sans-serif;
-        background: #f6f4ef;
-        color: #19231d;
+        color: #ead9b5;
+        background: #0b0a08;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --page: #100f0c;
+        --panel: #1e1c17;
+        --panel-raised: #25221b;
+        --gold: #c9a45f;
+        --gold-bright: #e4cc9d;
+        --muted: #a99b7e;
+        --line: #4c402a;
+        --green: #58bb63;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        scroll-behavior: smooth;
       }
 
       body {
         min-height: 100svh;
         margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
+        padding: clamp(0.5rem, 2vw, 1.5rem);
+        background: #0b0a08;
+        color: var(--gold-bright);
+        font-size: 1rem;
+        line-height: 1.55;
       }
 
-      main {
-        width: min(100%, 46rem);
-        padding: clamp(2rem, 9vw, 6rem);
-        border: 1px solid #d9ddd5;
-        border-radius: 1.5rem;
-        background: #fffefa;
-        box-shadow: 0 1.5rem 5rem rgb(25 35 29 / 8%);
+      button {
+        color: inherit;
+        font: inherit;
       }
 
-      p {
-        margin: 0 0 1rem;
-        color: #617065;
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #f0d08a;
+        outline-offset: 4px;
+      }
+
+      .site {
+        width: min(100%, 76rem);
+        margin: 0 auto;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: clamp(1.1rem, 3vw, 2rem);
+        background: var(--page);
+        box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 25%);
+      }
+
+      .mast,
+      .footer {
+        padding: clamp(1rem, 3vw, 2rem);
+        background: #181711;
+      }
+
+      .masttop,
+      .mastbottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--gold-bright);
+        font-size: clamp(1rem, 2.7vw, 1.65rem);
+        font-weight: 750;
+        letter-spacing: 0.035em;
+      }
+
+      .brand svg {
+        width: 1.7em;
+        height: 1.7em;
+        flex: 0 0 auto;
+        color: var(--gold);
+      }
+
+      .online,
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        border-radius: 999px;
+        background: #1b3420;
+        color: var(--green);
         font-size: 0.82rem;
-        font-weight: 650;
-        letter-spacing: 0.16em;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        line-height: 1.3;
+        padding: 0.42rem 0.8rem;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .rule {
+        height: 1px;
+        margin: 1.25rem 0;
+        background: var(--line);
+      }
+
+      .mastbottom {
+        color: var(--muted);
+        font-size: clamp(0.72rem, 1.7vw, 1rem);
+        letter-spacing: 0.055em;
         text-transform: uppercase;
       }
 
+      main {
+        padding: clamp(1rem, 3vw, 2.5rem);
+      }
+
+      .hero {
+        text-align: center;
+      }
+
+      .art {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        border: 1px solid #655233;
+        border-radius: clamp(1rem, 2.5vw, 1.6rem);
+        background: var(--panel);
+      }
+
+      .art img {
+        display: block;
+        width: 100%;
+        height: clamp(15rem, 42vw, 34rem);
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .hero-kicker,
+      .subtitle,
+      .specialty {
+        color: var(--gold);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .hero-kicker {
+        margin: 1.5rem 0 0.4rem;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
       h1 {
-        margin: 0;
-        font-size: clamp(2.8rem, 10vw, 5.5rem);
+        margin-bottom: 0.15rem;
+        color: var(--gold-bright);
+        font-size: clamp(2.2rem, 8vw, 5.5rem);
+        font-weight: 760;
+        letter-spacing: -0.045em;
+        line-height: 1.03;
+      }
+
+      .subtitle {
+        font-size: clamp(0.85rem, 2vw, 1.15rem);
         font-weight: 650;
-        letter-spacing: -0.075em;
-        line-height: 0.98;
       }
 
-      .accent {
-        color: #42785a;
+      .specialty {
+        margin: 1.5rem 0 0.5rem;
+        font-size: clamp(0.78rem, 1.8vw, 1rem);
+        font-weight: 650;
       }
 
-      footer {
-        margin-top: 3rem;
-        color: #617065;
-        font-size: 0.95rem;
+      .lead {
+        max-width: 48rem;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: clamp(1rem, 2.1vw, 1.35rem);
+      }
+
+      .choose {
+        margin-top: clamp(2.5rem, 7vw, 5rem);
+      }
+
+      .choose h2,
+      .section h2 {
+        margin-bottom: 1.25rem;
+        color: var(--gold-bright);
+        font-size: clamp(1.65rem, 4vw, 2.5rem);
+        line-height: 1.15;
+      }
+
+      .paths {
+        display: grid;
+        gap: 0.85rem;
+      }
+
+      .path {
+        display: grid;
+        grid-template-columns: 2.4rem minmax(0, 1fr) 1.25rem;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        min-height: 6.1rem;
+        padding: 1rem 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 1.2rem;
+        background: var(--panel);
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 150ms ease,
+          background-color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .path:hover {
+        transform: translateY(-1px);
+        border-color: #846a3e;
+        background: var(--panel-raised);
+      }
+
+      .icon {
+        display: grid;
+        width: 2.2rem;
+        height: 2.2rem;
+        place-items: center;
+        color: var(--gold);
+      }
+
+      .icon svg {
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+
+      .path strong,
+      .quest strong {
+        display: block;
+        color: var(--gold-bright);
+        font-size: clamp(1.1rem, 2.5vw, 1.65rem);
+        line-height: 1.25;
+      }
+
+      .path small,
+      .quest span {
+        display: block;
+        margin-top: 0.2rem;
+        color: var(--muted);
+        font-size: clamp(0.9rem, 2vw, 1.2rem);
+      }
+
+      .chevron {
+        width: 1.2rem;
+        color: var(--gold);
+      }
+
+      .chevron svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+      }
+
+      .bonfire-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7rem;
+        width: 100%;
+        min-height: 3.6rem;
+        margin-top: 1rem;
+        padding: 0.7rem 1rem;
+        border: 1px solid #4a4843;
+        border-radius: 999px;
+        background: transparent;
+        color: #c4c0bb;
+        font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+        font-weight: 650;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .bonfire-pill:hover {
+        border-color: #79643f;
+        background: #211f19;
+      }
+
+      .bonfire-pill svg {
+        width: 1.35rem;
+        height: 1.35rem;
+        color: var(--gold);
+      }
+
+      .bonfire-message {
+        margin: 0.8rem 0 0;
+        padding: 0.9rem 1rem;
+        border-radius: 1rem;
+        background: #2a2318;
+        color: #d8b76e;
+        font-size: clamp(1rem, 2.4vw, 1.45rem);
+        text-align: center;
+      }
+
+      .bonfire-message[hidden] {
+        display: none;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      .footer {
+        margin-top: 2rem;
+        border-top: 1px solid #211e17;
+        text-align: center;
+      }
+
+      .footer p {
+        margin: 0.4rem 0;
+        color: var(--muted);
+        font-size: clamp(0.68rem, 1.8vw, 0.95rem);
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .path-dialog {
+        position: fixed;
+        inset: 1rem;
+        width: min(calc(100% - 2rem), 76rem);
+        max-width: none;
+        max-height: calc(100svh - 2rem);
+        margin: auto;
+        padding: 0;
+        overflow: auto;
+        border: 1px solid #665439;
+        border-radius: clamp(1rem, 3vw, 2rem);
+        background: var(--page);
+        color: var(--gold-bright);
+        box-shadow: 0 1rem 5rem rgb(0 0 0 / 45%);
+      }
+
+      .path-dialog::backdrop {
+        background: rgb(0 0 0 / 78%);
+        backdrop-filter: blur(3px);
+      }
+
+      .dialog-close {
+        position: sticky;
+        z-index: 2;
+        top: 0.75rem;
+        float: right;
+        display: grid;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0.75rem 0.75rem -3.5rem 0;
+        place-items: center;
+        border: 1px solid #64553a;
+        border-radius: 50%;
+        background: #211f19;
+        color: var(--gold-bright);
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .section {
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin: 0 0 1.5rem;
+        padding: 0.35rem 0;
+        border: 0;
+        background: transparent;
+        color: #c4c0bb;
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      .back-link svg {
+        width: 1.3rem;
+        height: 1.3rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+      }
+
+      .section > p,
+      .contact p,
+      .timeline p,
+      .skill p {
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.25rem);
+      }
+
+      .section h3,
+      .contact h3 {
+        margin: 1.2rem 0 0.6rem;
+        color: var(--gold-bright);
+        font-size: clamp(1.25rem, 3vw, 1.8rem);
+        line-height: 1.25;
+      }
+
+      .section .art {
+        margin: 1rem 0 1.5rem;
+      }
+
+      .section .art img {
+        height: clamp(14rem, 42vw, 28rem);
+      }
+
+      .origins-copy {
+        color: #eee9df !important;
+        font-size: clamp(1.15rem, 2.6vw, 1.65rem) !important;
+      }
+
+      .label {
+        margin-top: 1.5rem;
+        color: var(--gold);
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 1.1rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .timeline li {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: 0.9rem;
+      }
+
+      .timeline .num {
+        color: var(--gold);
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .timeline strong {
+        display: block;
+        color: #eee9df;
+        font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      }
+
+      .timeline p {
+        margin: 0.2rem 0 0;
+      }
+
+      .quest-list,
+      .skill-list {
+        display: grid;
+        gap: 0.8rem;
+        margin-top: 1.25rem;
+      }
+
+      .quest {
+        width: 100%;
+        padding: 1rem 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--panel);
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .quest:hover,
+      .quest[aria-expanded="true"] {
+        border-color: #a08048;
+        background: #362d1d;
+      }
+
+      .quest-detail {
+        display: none;
+        padding: 1rem 1.15rem;
+        border-radius: 0 0 1rem 1rem;
+        background: var(--panel);
+        color: #d7c7a4;
+      }
+
+      .quest-detail.open {
+        display: block;
+      }
+
+      .quest-detail p {
+        margin: 0.8rem 0;
+      }
+
+      .skill {
+        padding: 1rem 1.15rem;
+        border-radius: 1rem;
+        background: var(--panel);
+      }
+
+      .skill h3 {
+        margin: 0 0 0.35rem;
+        color: #d9bd7c;
+      }
+
+      .skill p {
+        margin: 0;
+      }
+
+      .credential-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .credential {
+        display: flex;
+        min-height: 7.2rem;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        padding: 0.9rem 0.55rem;
+        border-radius: 1rem;
+        background: var(--panel);
+        color: var(--gold-bright);
+        font-size: clamp(0.9rem, 2.4vw, 1.4rem);
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }
+
+      .credential svg {
+        width: 2rem;
+        height: 2rem;
+        flex: 0 0 auto;
+        fill: none;
+        stroke: var(--gold);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+
+      .copy {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 0.4rem;
+        padding: 0.8rem 1rem;
+        border: 1px solid #8c7042;
+        border-radius: 0.75rem;
+        background: #2a2419;
+        color: var(--gold-bright);
+        font-weight: 650;
+        cursor: pointer;
+      }
+
+      .copy:hover {
+        background: #382e1d;
+      }
+
+      .copy-status {
+        min-height: 1.5em;
+        margin: 0.6rem 0 0;
+        color: var(--green) !important;
+        font-size: 0.95rem !important;
+      }
+
+      .intro-message {
+        display: block;
+        width: 100%;
+        min-height: 6rem;
+        margin-top: 0.5rem;
+        padding: 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        background: #17150f;
+        color: var(--gold-bright);
+        font: inherit;
+      }
+
+      .intro-message[hidden] {
+        display: none;
+      }
+
+      .pending {
+        margin-top: 1rem;
+        font-size: 0.95rem !important;
+      }
+
+      @media (min-width: 52rem) {
+        .paths {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .quest-list,
+        .skill-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .quest-list > div:first-child:last-child,
+        .skill-list > .skill:first-child:last-child {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 38rem) {
+        body {
+          padding: 0.35rem;
+        }
+
+        .site {
+          border-radius: 1.1rem;
+        }
+
+        .masttop {
+          align-items: flex-start;
+        }
+
+        .brand {
+          gap: 0.45rem;
+          font-size: 0.95rem;
+        }
+
+        .brand svg {
+          width: 1.4rem;
+          height: 1.4rem;
+        }
+
+        .online {
+          padding: 0.35rem 0.55rem;
+          font-size: 0.65rem;
+        }
+
+        .mastbottom {
+          align-items: flex-start;
+          font-size: 0.62rem;
+        }
+
+        main {
+          padding: 1rem;
+        }
+
+        .path {
+          grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+          gap: 0.7rem;
+          min-height: 5.3rem;
+          padding: 0.85rem;
+        }
+
+        .icon {
+          width: 1.8rem;
+          height: 1.8rem;
+        }
+
+        .path-dialog {
+          inset: 0.35rem;
+          width: calc(100% - 0.7rem);
+          max-height: calc(100svh - 0.7rem);
+          border-radius: 1.1rem;
+        }
+
+        .section {
+          padding: 1.1rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
-  <body>
-    <main>
-      <p>mrziad.com</p>
-      <h1>Hello,<br />world!!!!!!!!!!!!1<span class="accent">.</span></h1>
-      <footer>Hi, I’m Ziad. Thanks for stopping by.</footer>
-    </main>
+  <body id="top">
+    <div class="site">
+      <header class="mast">
+        <div class="masttop">
+          <div class="brand">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 22c4.2 0 7-2.9 7-6.8 0-2.7-1.5-4.8-4.4-7.2.1 2.1-.7 3.4-1.9 4.2C12.5 8.4 10.4 4.8 7 2c.6 4.1-.7 6.3-2.3 8.8C3.6 12.5 3 14 3 15.5 3 19.3 6.5 22 12 22Z"
+              />
+            </svg>
+            <span>THE ARCHIVE OF ZIAD</span>
+          </div>
+          <span class="online">POC · ONLINE</span>
+        </div>
+        <div class="rule"></div>
+        <div class="mastbottom">
+          <span>AN ADVENTURER'S RECORD</span>
+          <span>KINGDOM · RIYADH</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="art">
+            <img
+              src="assets/bonfire.jpeg"
+              alt="A bonfire on a dark path toward a distant castle."
+            />
+          </div>
+          <div class="hero-kicker">✦ THE JOURNEY BEGINS ✦</div>
+          <h1 id="hero-title">HUSSAM ZIAD</h1>
+          <div class="subtitle">THE SEEKER OF NEW FRONTIERS</div>
+          <p class="specialty">
+            Financial Services · SAP Transformation · Agentic AI
+          </p>
+          <p class="lead">
+            A record of challenges faced, systems built, and paths yet to be
+            discovered.
+          </p>
+        </section>
+
+        <nav class="choose" aria-label="Choose your path">
+          <h2>Choose your path</h2>
+          <div class="paths">
+            <button class="path" type="button" data-dialog="dlg-origins">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 7.2C9.3 5.3 5.7 5.1 2.5 6v14c3.5-1 7.1-.7 9.5 1.2 2.4-1.9 6-2.2 9.5-1.2V6c-3.2-.9-6.8-.7-9.5 1.2Z" />
+                  <path d="M12 7.2v14" />
+                </svg>
+              </span>
+              <span>
+                <strong>The Origins</strong>
+                <small>Identity and background</small>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
+              </span>
+            </button>
+
+            <button class="path" type="button" data-dialog="dlg-journey">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M7.2 3.5c1.8 0 2.7 2.5 2.7 5.5 0 2.7-1 4.3-2.5 4.3-1.4 0-2.6-1.6-2.6-4.4 0-2.9.8-5.4 2.4-5.4Z" />
+                  <path d="M6.1 13.3c-1.3.6-2 2.2-2 4.1 0 1.7.7 2.8 1.7 2.8 1.2 0 2.1-1.2 2.2-3.1" />
+                  <path d="M16.8 6.2c-1.7 0-2.6 2.3-2.6 5.1 0 2.5 1 4 2.4 4 1.3 0 2.4-1.5 2.4-4.1 0-2.7-.8-5-2.2-5Z" />
+                  <path d="M17.9 15.3c1.2.6 1.8 2 1.8 3.7 0 1.5-.6 2.5-1.6 2.5-1.1 0-1.9-1.1-2-2.8" />
+                </svg>
+              </span>
+              <span>
+                <strong>The Journey</strong>
+                <small>Career and experience</small>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
+              </span>
+            </button>
+
+            <button class="path" type="button" data-dialog="dlg-trials">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="m4 3 7 7m-4-7-3 3 7 7m9 8-7-7m4 7 3-3-7-7" />
+                  <path d="m14 5 5-3 2 2-3 5m-8 8-5 5-2-2 3-5" />
+                </svg>
+              </span>
+              <span>
+                <strong>The Trials</strong>
+                <small>Projects and achievements</small>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
+              </span>
+            </button>
+
+            <button class="path" type="button" data-dialog="dlg-arsenal">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 2.5 20 6v5.8c0 5.2-3.2 8.4-8 10.7-4.8-2.3-8-5.5-8-10.7V6l8-3.5Z" />
+                </svg>
+              </span>
+              <span>
+                <strong>The Arsenal</strong>
+                <small>Skills and expertise</small>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
+              </span>
+            </button>
+
+            <button class="path" type="button" data-dialog="dlg-relics">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
+                  <path d="m2 8.2 20 0M8 3l4 18 4-18M6.5 3 2 8.2m15-5.2L22 8.2" />
+                </svg>
+              </span>
+              <span>
+                <strong>The Relics</strong>
+                <small>Credentials and certifications</small>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
+              </span>
+            </button>
+
+            <button class="path" type="button" data-dialog="dlg-next">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 21V5.5a2 2 0 0 1 1.4-1.9l8-2.3A2 2 0 0 1 16 3.2V21M2 21h20M8 8v.1m4-.9v.1m-4 4v.1m4-.9v.1m-4 4v.1m4-.9v.1m-4 4v.1m4-.9v.1" />
+                  <path d="M17 10h3v11h-3" />
+                </svg>
+              </span>
+              <span>
+                <strong>The Next Chapter</strong>
+                <small>Contact and connection</small>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 24" focusable="false"><path d="m4 3 8 9-8 9" /></svg>
+              </span>
+            </button>
+          </div>
+
+          <button
+            class="bonfire-pill"
+            id="bonfire-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Rest at the bonfire"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 22c4.2 0 7-2.9 7-6.8 0-2.7-1.5-4.8-4.4-7.2.1 2.1-.7 3.4-1.9 4.2C12.5 8.4 10.4 4.8 7 2c.6 4.1-.7 6.3-2.3 8.8C3.6 12.5 3 14 3 15.5 3 19.3 6.5 22 12 22Z" />
+            </svg>
+            <span>Rest at the bonfire</span>
+          </button>
+          <p class="bonfire-message" id="bonfire-message" aria-live="polite" hidden>
+            The fire remembers. Your journey continues.
+          </p>
+        </nav>
+
+        <dialog class="path-dialog" id="dlg-origins" aria-labelledby="title-origins">
+          <button class="dialog-close" type="button" aria-label="Close Origins dialog">×</button>
+          <section class="section">
+            <button class="back-link" type="button" data-dialog-close>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+              Return to the main hall
+            </button>
+            <h2 id="title-origins">The Origins</h2>
+            <div class="art origins">
+              <img src="assets/archive.jpeg" alt="A quiet archive library filled with books and candlelight." />
+            </div>
+            <h3>The one behind the journey</h3>
+            <p class="origins-copy">
+              A technology consultant working at the intersection of financial
+              services, enterprise transformation, quality engineering and
+              emerging AI.
+            </p>
+            <div class="label">Current realm</div>
+            <p>Riyadh, Saudi Arabia</p>
+          </section>
+        </dialog>
+
+        <dialog class="path-dialog" id="dlg-journey" aria-labelledby="title-journey">
+          <button class="dialog-close" type="button" aria-label="Close Journey dialog">×</button>
+          <section class="section">
+            <button class="back-link" type="button" data-dialog-close>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+              Return to the main hall
+            </button>
+            <h2 id="title-journey">The Journey</h2>
+            <p>A timeline of professional progression.</p>
+            <ol class="timeline">
+              <li>
+                <span class="num">1</span>
+                <div>
+                  <strong>2023 — The Initiation</strong>
+                  <p>Entered the world of IBM Consulting.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">2</span>
+                <div>
+                  <strong>2024 — The First Trial</strong>
+                  <p>Associate Consultant → Consultant.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">3</span>
+                <div>
+                  <strong>2025 — The Ascension</strong>
+                  <p>Senior Consultant progression and broader delivery ownership.</p>
+                </div>
+              </li>
+              <li>
+                <span class="num">4</span>
+                <div>
+                  <strong>2026 — New Frontiers</strong>
+                  <p>Agentic AI, automation, solution development and pre-sales.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+        </dialog>
+
+        <dialog class="path-dialog" id="dlg-trials" aria-labelledby="title-trials">
+          <button class="dialog-close" type="button" aria-label="Close Trials dialog">×</button>
+          <section class="section">
+            <button class="back-link" type="button" data-dialog-close>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+              Return to the main hall
+            </button>
+            <h2 id="title-trials">The Trials</h2>
+            <p>Select a mission to reveal its record.</p>
+            <div class="quest-list">
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q1">
+                  <strong>AI-driven AML &amp; Compliance Integration</strong>
+                  <span>SAP Banking · Napier AML</span>
+                </button>
+                <div class="quest-detail" id="q1">
+                  Supported SAP Banking integration with Napier's AI-driven AML
+                  solution, enabling validated compliance decisions.
+                  <p><span class="badge">Financial services</span></p>
+                  SAP Banking · Anti-money laundering · Compliance
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q2">
+                  <strong>Electronic Check Clearing Transformation</strong>
+                  <span>Cheque truncation · Payments</span>
+                </button>
+                <div class="quest-detail" id="q2">
+                  Supported the Electronic Check Clearing System, helping enable
+                  one-business-day check clearing.
+                  <p><span class="badge">Banking transformation</span></p>
+                  Electronic checks · Clearing · Payments
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q3">
+                  <strong>SAP Analytics Cloud Financial Planning &amp; Forecasting Implementation</strong>
+                  <span>SAP Analytics Cloud · Financial planning</span>
+                </button>
+                <div class="quest-detail" id="q3">
+                  Financial planning and forecasting implementation using SAP
+                  Analytics Cloud.
+                  <p><span class="badge">SAP implementation</span></p>
+                  SAP Analytics Cloud · Planning · Forecasting
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q4">
+                  <strong>SWIFT ISO 20022 MT-to-MX Global Payments Migration</strong>
+                  <span>SWIFT · ISO 20022 · Global payments</span>
+                </button>
+                <div class="quest-detail" id="q4">
+                  Global payments migration from SWIFT MT to MX message formats
+                  as part of ISO 20022 adoption.
+                  <p><span class="badge">Payments modernization</span></p>
+                  SWIFT · MT-to-MX · ISO 20022
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q5">
+                  <strong>Enterprise SAP PI/PO to IBM MQ Migration</strong>
+                  <span>SAP integration · IBM MQ</span>
+                </button>
+                <div class="quest-detail" id="q5">
+                  Enterprise integration migration from SAP PI/PO to IBM MQ.
+                  <p><span class="badge">Enterprise integration</span></p>
+                  SAP PI/PO · IBM MQ
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q6">
+                  <strong>Government Digital Banking Services Platform Transformation</strong>
+                  <span>Government banking · Digital services</span>
+                </button>
+                <div class="quest-detail" id="q6">
+                  Supported a government online banking project that enabled
+                  24/7 access to government banking services.
+                  <p><span class="badge">Digital banking</span></p>
+                  Government services · Online banking · 24/7 access
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q7">
+                  <strong>Enterprise Job Scheduling BPA-to-RMJ Migration</strong>
+                  <span>Enterprise scheduling · Migration</span>
+                </button>
+                <div class="quest-detail" id="q7">
+                  Enterprise job scheduling migration from BPA to RMJ.
+                  <p><span class="badge">Platform migration</span></p>
+                  BPA · RMJ · Job scheduling
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q8">
+                  <strong>GenAI-powered Customer Service Transformation</strong>
+                  <span>AI chat and voice agent · Customer service</span>
+                </button>
+                <div class="quest-detail" id="q8">
+                  Delivered an AI-powered chat and voice agent for customer
+                  service, cutting support costs by about 65% and reducing
+                  inbound tickets by about 40% year over year.
+                  <p><span class="badge">Customer service</span></p>
+                  Generative AI · Chat · Voice
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q9">
+                  <strong>National Financial Stability Data Collection Modernization</strong>
+                  <span>Financial data · Quality assurance</span>
+                </button>
+                <div class="quest-detail" id="q9">
+                  Led the project from analysis through delivery, driving
+                  end-to-end quality assurance and enabling standardized,
+                  centralized financial data submissions.
+                  <p><span class="badge">Financial sector</span></p>
+                  Data collection · Quality assurance · Modernization
+                </div>
+              </div>
+              <div>
+                <button class="quest" type="button" aria-expanded="false" aria-controls="q10">
+                  <strong>SARIE End-to-End Performance Testing</strong>
+                  <span>Instant payments · Versions 1.15.4–1.15.6</span>
+                </button>
+                <div class="quest-detail" id="q10">
+                  Led end-to-end performance testing for SARIE across versions
+                  1.15.4 to 1.15.6, strengthening the resilience of the
+                  nationwide Instant Payment System.
+                  <p><span class="badge">Performance testing</span></p>
+                  SARIE · Instant payments · Quality engineering
+                </div>
+              </div>
+            </div>
+          </section>
+        </dialog>
+
+        <dialog class="path-dialog" id="dlg-arsenal" aria-labelledby="title-arsenal">
+          <button class="dialog-close" type="button" aria-label="Close Arsenal dialog">×</button>
+          <section class="section">
+            <button class="back-link" type="button" data-dialog-close>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+              Return to the main hall
+            </button>
+            <h2 id="title-arsenal">The Arsenal</h2>
+            <div class="skill-list">
+              <article class="skill">
+                <h3>Financial Services</h3>
+                <p>Banking transformation · Payments · Regulatory</p>
+              </article>
+              <article class="skill">
+                <h3>SAP</h3>
+                <p>S/4HANA · FI · TRM · SAC · SuccessFactors</p>
+              </article>
+              <article class="skill">
+                <h3>Quality Engineering</h3>
+                <p>SIT · UAT · TMMi · Tosca · Jira</p>
+              </article>
+              <article class="skill">
+                <h3>Emerging Technology</h3>
+                <p>Agentic AI · Automation · AI testing</p>
+              </article>
+            </div>
+          </section>
+        </dialog>
+
+        <dialog class="path-dialog" id="dlg-relics" aria-labelledby="title-relics">
+          <button class="dialog-close" type="button" aria-label="Close Relics dialog">×</button>
+          <section class="section">
+            <button class="back-link" type="button" data-dialog-close>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+              Return to the main hall
+            </button>
+            <h2 id="title-relics">The Relics</h2>
+            <div class="credential-grid">
+              <article class="credential">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
+                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
+                </svg>
+                <span>SAP Certifications</span>
+              </article>
+              <article class="credential">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
+                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
+                </svg>
+                <span>ISTQB</span>
+              </article>
+              <article class="credential">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
+                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
+                </svg>
+                <span>PSM I</span>
+              </article>
+              <article class="credential">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
+                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
+                </svg>
+                <span>AWS &amp; GenAI</span>
+              </article>
+              <article class="credential">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
+                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
+                </svg>
+                <span>IBM Agentic AI</span>
+              </article>
+              <article class="credential">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 3h11L22 8.2 12 21 2 8.2 6.5 3Z" />
+                  <path d="m2 8.2 20 0M8 3l4 18 4-18" />
+                </svg>
+                <span>Google Gemini</span>
+              </article>
+            </div>
+          </section>
+        </dialog>
+
+        <dialog class="path-dialog" id="dlg-next" aria-labelledby="title-next">
+          <button class="dialog-close" type="button" aria-label="Close Next Chapter dialog">×</button>
+          <section class="section">
+            <button class="back-link" type="button" data-dialog-close>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+              Return to the main hall
+            </button>
+            <h2 id="title-next">The Next Chapter</h2>
+            <div class="art gateway">
+              <img src="assets/gateway.jpeg" alt="A lone traveler approaches an open gate beneath a castle." />
+            </div>
+            <div class="contact">
+              <h3>Every journey begins with a connection.</h3>
+              <p>
+                Interested in technology, financial services, transformation or
+                building something new?
+              </p>
+              <button class="copy" id="copy-intro" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+                </svg>
+                Copy introduction message
+              </button>
+              <p class="copy-status" id="copy-status" aria-live="polite"></p>
+              <label class="sr-only" for="intro-message">Introduction message</label>
+              <textarea class="intro-message" id="intro-message" readonly hidden></textarea>
+              <p class="pending">
+                Direct contact links are coming soon. Copy an introduction to
+                share in the meantime.
+              </p>
+            </div>
+          </section>
+        </dialog>
+      </main>
+
+      <footer class="footer">
+        <p>EMBER BY EMBER · BUILDING A LEGACY</p>
+        <p>AN UNOFFICIAL PERSONAL PORTFOLIO CONCEPT</p>
+      </footer>
+    </div>
+
+    <script>
+      const bonfireToggle = document.getElementById("bonfire-toggle");
+      const bonfireMessage = document.getElementById("bonfire-message");
+
+      bonfireToggle.addEventListener("click", () => {
+        const resting = bonfireToggle.getAttribute("aria-pressed") !== "true";
+        bonfireToggle.setAttribute("aria-pressed", String(resting));
+        bonfireMessage.hidden = !resting;
+      });
+
+      let dialogOpener;
+
+      document.querySelectorAll("[data-dialog]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const dialog = document.getElementById(button.dataset.dialog);
+          if (!dialog) return;
+          dialogOpener = button;
+          dialog.showModal();
+          dialog.querySelector(".dialog-close")?.focus();
+        });
+      });
+
+      document.querySelectorAll(".path-dialog").forEach((dialog) => {
+        dialog.querySelector(".dialog-close")?.addEventListener("click", () => {
+          dialog.close();
+        });
+        dialog.querySelector("[data-dialog-close]")?.addEventListener("click", () => {
+          dialog.close();
+        });
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+        dialog.addEventListener("close", () => dialogOpener?.focus());
+      });
+
+      document.querySelectorAll(".quest-list").forEach((list) => {
+        const buttons = list.querySelectorAll(".quest");
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const expanded = button.getAttribute("aria-expanded") === "true";
+
+            buttons.forEach((otherButton) => {
+              if (otherButton === button) return;
+              otherButton.setAttribute("aria-expanded", "false");
+              document
+                .getElementById(otherButton.getAttribute("aria-controls"))
+                .classList.remove("open");
+            });
+
+            button.setAttribute("aria-expanded", String(!expanded));
+            document
+              .getElementById(button.getAttribute("aria-controls"))
+              .classList.toggle("open", !expanded);
+          });
+        });
+      });
+
+      const copyButton = document.getElementById("copy-intro");
+      const copyStatus = document.getElementById("copy-status");
+      const introMessage = document.getElementById("intro-message");
+      const message =
+        "Hello Ziad, I came across your portfolio and would like to connect about technology, financial services, transformation, or building something new.";
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(message);
+          introMessage.hidden = true;
+          copyStatus.textContent = "Introduction message copied.";
+        } catch {
+          introMessage.value = message;
+          introMessage.hidden = false;
+          introMessage.focus();
+          introMessage.select();
+          copyStatus.textContent =
+            "Copy is unavailable. The message is selected below for you to copy.";
+        }
+      });
+    </script>
   </body>
 </html>
