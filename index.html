@@ -101,6 +101,15 @@
         color: var(--gold);
       }
 
+      .brand svg,
+      .bonfire-pill svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
+      }
+
       .online,
       .badge {
         display: inline-flex;
@@ -118,6 +127,11 @@
         white-space: nowrap;
       }
 
+      .online {
+        letter-spacing: 0.02em;
+        text-transform: none;
+      }
+
       .rule {
         height: 1px;
         margin: 1.25rem 0;
@@ -129,6 +143,10 @@
         font-size: clamp(0.72rem, 1.7vw, 1rem);
         letter-spacing: 0.055em;
         text-transform: uppercase;
+      }
+
+      .mastbottom .location {
+        text-transform: none;
       }
 
       main {
@@ -455,6 +473,19 @@
         height: clamp(14rem, 42vw, 28rem);
       }
 
+      .section .gateway {
+        display: flex;
+        justify-content: center;
+      }
+
+      .section .gateway img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 28rem;
+        object-fit: contain;
+      }
+
       .origins-copy {
         color: #eee9df !important;
         font-size: clamp(1.15rem, 2.6vw, 1.65rem) !important;
@@ -663,6 +694,7 @@
 
         .masttop {
           align-items: flex-start;
+          flex-direction: column;
         }
 
         .brand {
@@ -735,12 +767,12 @@
             </svg>
             <span>THE ARCHIVE OF ZIAD</span>
           </div>
-          <span class="online">POC · ONLINE</span>
+          <span class="online">ONLINE · Dec, 2026</span>
         </div>
         <div class="rule"></div>
         <div class="mastbottom">
           <span>AN ADVENTURER'S RECORD</span>
-          <span>KINGDOM · RIYADH</span>
+          <span class="location">Riyadh, Saudi Arabia</span>
         </div>
       </header>
 
